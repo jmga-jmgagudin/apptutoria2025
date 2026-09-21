@@ -3,586 +3,576 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título editado por el usuario --><title>APLICACIÓN TUTORÍA V3</title>
+    <title>App Tutoría</title>
     
-    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Iconos --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
     <style>
-        /* Estilos personalizados */
         body {
             font-family: 'Roboto', sans-serif;
-            background-color: #1f2937; /* bg-gray-800 */
+            background-color: #111827; /* bg-gray-900 */
         }
 
-        /* Barra de scroll */
+        /* Scrollbar personalizado */
         ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #374151; /* bg-gray-700 */ }
-        ::-webkit-scrollbar-thumb { background: #fb923c; /* orange-400 */ border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #f97316; /* orange-500 */ }
+        ::-webkit-scrollbar-track { background: #1f2937; }
+        ::-webkit-scrollbar-thumb { background: #fb923c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ea580c; }
 
-        /* Placeholders */
-        ::placeholder { color: #9ca3af; /* gray-400 */ opacity: 1; }
+        ::placeholder { color: #9ca3af; opacity: 1; }
 
-        /* Estilo para inputs y selects */
         .form-element {
-            background-color: #374151; /* bg-gray-700 */
-            border: 1px solid #4b5563; /* border-gray-600 */
-            color: #f3f4f6; /* text-gray-100 */
-            border-radius: 0.375rem; /* rounded-md */
+            background-color: #374151;
+            border: 1px solid #4b5563;
+            color: #f3f4f6;
+            border-radius: 0.375rem;
             padding: 0.5rem 0.75rem;
             width: 100%;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         .form-element:focus {
             outline: none;
-            border-color: #fb923c; /* orange-400 */
-            box-shadow: 0 0 0 2px #374151, 0 0 0 4px #fb923c;
+            border-color: #fb923c;
+            box-shadow: 0 0 0 2px #1f2937, 0 0 0 4px #fb923c;
         }
-        /* Estilo para selects en el modal (para que se vea la flecha) */
         .form-element-select {
             background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%239ca3af' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
             background-position: right 0.5rem center;
             background-repeat: no-repeat;
-            background-size: 1.5em 1.5em;
+            background-size: 1.15em 1.15em;
             -webkit-appearance: none;
-            -moz-appearance: none;
             appearance: none;
-            padding-right: 2.5rem;
-        }
-        
-        /* --- AJUSTE RESPONSIVO: Permitir ajuste de texto --- */
-        .table-responsive-container { overflow-x: auto; } 
-        table { 
-            width: 100%; 
-            table-layout: auto; /* Permitir que el navegador ajuste anchos */
-        } 
-        th, td { 
-            /* white-space: nowrap; Eliminado nowrap por defecto */
-            white-space: normal; /* Permitir ajuste por defecto */
-            vertical-align: top; 
-            padding: 0.5rem; /* Padding base reducido */
-        }
-        th {
-             white-space: normal; /* Asegurar que los títulos largos también se ajusten */
-        }
-        /* Forzar nowrap solo en celdas que realmente lo necesiten (pocas) */
-        .no-wrap { white-space: nowrap !important; }
-
-        /* En pantallas pequeñas, reducir padding aún más si es necesario */
-        @media (max-width: 768px) { 
-            th, td {
-                padding-left: 0.5rem; 
-                padding-right: 0.5rem;
-            }
-            .hide-on-mobile { display: none; } 
-            /* Asegurar que el nombre+acciones tenga espacio */
-            .name-actions-cell { min-width: 200px; } 
-        }
-        /* --- AJUSTE DE ANCHOS: Textarea min-width --- */
-        .textarea-container { position: relative; min-width: 160px; } /* Reducido aún más */
-        .textarea-container textarea { 
-            white-space: pre-wrap; 
-            word-break: break-word; /* Forzar ruptura de palabras largas si es necesario */
-        }
-        /* --- FIN AJUSTE DE ANCHOS --- */
-        .name-actions-cell {
-            min-width: 180px;
-            max-width: min(420px, 48vw);
-        }
-        @media (max-width: 640px) {
-            .name-actions-cell {
-                max-width: 100%;
-                min-width: 100%;
-            }
-        }
-        .name-actions-header {
-            min-width: 180px;
-            max-width: min(420px, 48vw);
-        }
-        .guardian-header {
-            min-width: 160px;
-        }
-        .guardian-cell {
-            min-width: 160px;
-        }
-        .contact-header {
-            min-width: 140px;
-        }
-        .contact-cell {
-            min-width: 140px;
-        }
-        .notes-header {
-            min-width: 180px;
-        }
-        .notes-cell {
-            min-width: 180px;
+            padding-right: 1.75rem;
         }
 
-        @media (max-width: 1024px) {
-            .table-responsive-container table {
-                display: block;
-            }
-            .table-responsive-container thead {
-                display: none;
-            }
-            .table-responsive-container tbody {
-                display: grid;
-                gap: 1rem;
-            }
-            .table-responsive-container tr {
-                display: grid;
-                gap: 0.5rem 1rem;
-                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-                border: 1px solid #374151;
-                border-radius: 0.5rem;
-                padding: 0.75rem;
-                background-color: rgba(55, 65, 81, 0.35);
-            }
-            .table-responsive-container td {
-                display: flex;
-                flex-direction: column;
-                gap: 0.35rem;
-                padding: 0;
-            }
-            .table-responsive-container td[colspan] {
-                display: block;
-                text-align: center;
-            }
-            .table-responsive-container .hide-on-mobile {
-                display: flex !important;
-            }
-            .table-responsive-container td[data-label]::before {
-                content: attr(data-label);
-                font-weight: 600;
-                color: #fb923c;
-                font-size: 0.85rem;
-                text-transform: none;
-            }
-            .table-responsive-container .name-actions-cell {
-                gap: 0.5rem;
-            }
-            .table-responsive-container .name-actions-cell > div:first-child {
-                width: 100%;
-            }
-        }
-
-        /* Botón de timestamp */
-        .add-timestamp-button {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            background-color: #4b5563; /* bg-gray-600 */
-            color: #d1d5db; /* text-gray-300 */
-            border: none;
-            border-radius: 0.25rem;
-            padding: 0.25rem 0.5rem;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        .add-timestamp-button:hover { background-color: #6b7280; /* bg-gray-500 */ }
-
-        /* Estilo para filas de alumnos inactivos */
+        /* Alumno inactivo */
         .student-inactive {
-            opacity: 0.5;
-            text-decoration: line-through;
-            background-color: #2a3442;
+            opacity: 0.45;
+            background-color: rgba(31, 41, 55, 0.6) !important;
         }
-        .student-inactive:hover { opacity: 0.7; }
+        .student-inactive .student-name-text {
+            text-decoration: line-through;
+        }
 
-        /* Estilo para alumnos menores de edad */
+        /* Distintivo de MENOR DE EDAD */
         .student-underage {
-            border-left: 4px solid #ef4444 !important; /* !border-red-500 */
+            border-left: 6px solid #ef4444 !important;
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.16) 0%, rgba(239, 68, 68, 0.03) 100%) !important;
+            box-shadow: inset 1px 0 8px rgba(239, 68, 68, 0.15);
         }
         .student-underage:hover {
-            background-color: rgba(239, 68, 68, 0.05);
+            background: linear-gradient(90deg, rgba(239, 68, 68, 0.24) 0%, rgba(239, 68, 68, 0.08) 100%) !important;
+        }
+        .student-underage .student-name-text {
+            color: #fca5a5 !important;
+            font-weight: 700;
+            text-shadow: 0 0 12px rgba(239, 68, 68, 0.4);
         }
 
-        /* Modales */
+        /* Modal y fondos */
         .modal-backdrop {
-            background-color: rgba(17, 24, 39, 0.8);
-            backdrop-filter: blur(5px);
-            overflow-y: auto; 
-        }
-        .modal-body {
-            max-height: 70vh; 
-            overflow-y: auto;
+            background-color: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(6px);
         }
 
-        /* --- MEJORA 7: ESTILOS PARA FICHA RÁPIDA --- */
-        .quick-view-log {
-            white-space: pre-wrap; 
-            background-color: #1f2937; 
-            border: 1px solid #4b5563; 
-            border-radius: 0.375rem;
-            padding: 0.75rem;
-            max-height: 200px;
-            overflow-y: auto;
-            font-family: monospace;
-            font-size: 0.9em;
-        }
-        .quick-view-log:empty::before {
-            content: "(Sin anotaciones)";
-            color: #9ca3af; 
-            font-style: italic;
+        /* Bitácora de seguimiento */
+        .log-textarea {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
         }
 
-        /* --- MEJORA 8: ESTILOS PARA BOTONES DE PLANTILLAS Y COPIAR --- */
-        .copy-button.copied {
-            color: #22c55e; 
-        }
-        .template-button {
-            background-color: #4b5563; 
-            color: #d1d5db; 
+        .template-chip {
+            background-color: #374151;
+            color: #d1d5db;
             padding: 0.25rem 0.5rem;
             font-size: 0.75rem;
-            border: none;
+            border: 1px solid #4b5563;
             border-radius: 0.25rem;
-            transition: background-color 0.2s;
+            transition: all 0.2s;
             cursor: pointer;
         }
-        .template-button:hover {
-            background-color: #6b7280; 
+        .template-chip:hover {
+            background-color: #4b5563;
+            color: #ffffff;
+            border-color: #fb923c;
         }
-        /* --- FIN MEJORA 8 --- */
-
-        /* --- MEJORA 13: ESTILOS PARA BOTÓN DE BORRAR BÚSQUEDA --- */
-        .search-clear-button {
-            position: absolute;
-            right: 0.75rem; 
-            top: 50%;
-            transform: translateY(-50%);
-            color: #9ca3af; 
-            cursor: pointer;
-            display: none; 
-        }
-        .search-clear-button:hover {
-            color: #f3f4f6; 
-        }
-        input[type="search"]::-webkit-search-cancel-button {
-             -webkit-appearance: none; 
-             appearance: none;
-        }
-        /* --- FIN MEJORA 13 --- */
-
     </style>
 </head>
-<body class="text-gray-200">
+<body class="text-gray-200 min-h-screen flex flex-col justify-between">
 
-    <div class="container mx-auto p-4 md:p-8">
+    <div class="container mx-auto p-4 md:p-6 max-w-7xl flex-grow">
         
         <!-- Cabecera de la aplicación -->
-        <header class="mb-8 p-6 bg-gray-900/50 backdrop-blur-sm rounded-lg border border-gray-700 shadow-lg">
-            <!-- --- REESTRUCTURACIÓN CABECERA --- -->
+        <header class="mb-6 p-5 md:p-6 bg-gray-800/80 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl">
             <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                <!-- Columna Izquierda: Título y Campos (ocupa espacio disponible) -->
-                <div class="w-full flex-grow"> 
-                    <h1 class="text-3xl md:text-4xl font-bold text-white mb-4 flex items-center gap-3"> 
-                        APP TUTORÍA       
-                        <span id="save-status" class="text-lg text-green-400 opacity-0 transition-opacity duration-500 whitespace-nowrap"> 
-                            Guardado ✓
-                        </span>
-                    </h1>
-                    <!-- Campos de información general -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-x-6 gap-y-4">
+                
+                <!-- Título y campos informativos -->
+                <div class="w-full flex-grow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <h1 class="text-2xl md:text-3xl font-bold text-white tracking-wide flex items-center gap-2">
+                                <i class="fas fa-graduation-cap text-orange-400"></i> APP TUTORÍA
+                            </h1>
+                            <span id="save-status" class="text-sm font-medium text-green-400 opacity-0 transition-opacity duration-300 bg-green-950/60 border border-green-800 px-2 py-0.5 rounded">
+                                Guardado ✓
+                            </span>
+                        </div>
+                        <div id="stats-counter" class="text-xs md:text-sm text-gray-400 font-medium">
+                            Total: <span id="stat-total" class="text-white font-bold">0</span> | 
+                            Activos: <span id="stat-active" class="text-green-400 font-bold">0</span> | 
+                            Inactivos: <span id="stat-inactive" class="text-gray-400 font-bold">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Campos de información del curso -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
                         <div class="lg:col-span-2">
-                            <label for="tutorName" class="block text-sm font-medium text-gray-300 mb-1">Tutor/a</label>
-                            <input type="text" id="tutorName" class="form-element text-sm" placeholder="Nombre...">
+                            <label for="tutorName" class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1">Tutor / Tutora</label>
+                            <input type="text" id="tutorName" class="form-element text-sm" placeholder="Nombre completo...">
                         </div>
                         <div class="lg:col-span-2">
-                            <label for="centerName" class="block text-sm font-medium text-gray-300 mb-1">Centro</label>
-                            <input type="text" id="centerName" class="form-element text-sm" placeholder="Centro...">
+                            <label for="centerName" class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1">Centro Educativo</label>
+                            <input type="text" id="centerName" class="form-element text-sm" placeholder="Nombre del centro...">
                         </div>
                         <div class="lg:col-span-1">
-                            <label for="groupName" class="block text-sm font-medium text-gray-300 mb-1">Grupo</label>
-                            <input type="text" id="groupName" class="form-element text-sm" placeholder="Grupo...">
+                            <label for="groupName" class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1">Grupo</label>
+                            <input type="text" id="groupName" class="form-element text-sm" placeholder="Ej: 3º ESO B">
                         </div>
                         <div class="lg:col-span-1">
-                            <label for="courseYear" class="block text-sm font-medium text-gray-300 mb-1">Curso</label>
-                            <input type="text" id="courseYear" class="form-element text-sm" placeholder="Académico...">
+                            <label for="courseYear" class="block text-xs uppercase tracking-wider font-semibold text-gray-400 mb-1">Curso</label>
+                            <input type="text" id="courseYear" class="form-element text-sm" placeholder="2026/2027">
                         </div>
                     </div>
                 </div>
-                <!-- Columna Derecha: Botonera (ocupa espacio necesario, no crece) -->
-                <div class="w-full lg:w-auto flex-shrink-0 mt-4 lg:mt-0 self-start lg:self-center">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2 w-full">
-                        <button id="add-student-button" class="w-full text-center bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-user-plus mr-2"></i> Añadir Alumno
+
+                <!-- Botonera de acciones -->
+                <div class="w-full lg:w-auto flex flex-col gap-2 flex-shrink-0">
+                    <!-- Fila 1 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+                        <button id="add-student-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-user-plus"></i> <span>Añadir Alumno</span>
                         </button>
-                        <button id="import-button" class="w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-users-cog mr-2"></i> Importar Lista
+                        <button id="import-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-file-import"></i> <span>Importar Lista</span>
                         </button>
-                        <button id="export-csv-button" class="w-full text-center bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-file-excel mr-2"></i> Exportar (CSV)
+                        <button id="export-csv-button" class="bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-file-excel"></i> <span>Exportar (CSV)</span>
                         </button>
-                        <button id="save-json-button" class="w-full text-center bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-save mr-2"></i> Guardar Datos (JSON)
+                    </div>
+                    <!-- Fila 2 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
+                        <button id="save-json-button" class="bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-save"></i> <span>Guardar Datos (JSON)</span>
                         </button>
-                        <button id="load-json-button" class="w-full text-center bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-folder-open mr-2"></i> Cargar Datos (JSON)
+                        <button id="load-json-button" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-folder-open"></i> <span>Cargar Datos (JSON)</span>
                         </button>
-                        <button id="reset-button" class="w-full text-center bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-md transition-colors whitespace-normal sm:whitespace-nowrap">
-                            <i class="fas fa-trash-alt mr-2"></i> Resetear
+                        <button id="reset-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-3.5 rounded-lg text-xs md:text-sm flex items-center justify-center gap-2 transition-colors shadow whitespace-nowrap">
+                            <i class="fas fa-trash-alt"></i> <span>Resetear</span>
                         </button>
                     </div>
                 </div>
             </div>
-             <!-- --- FIN REESTRUCTURACIÓN CABECERA --- -->
         </header>
 
-        <!-- Contenedor de la tabla -->
-        <main class="bg-gray-900/50 backdrop-blur-sm rounded-lg border border-gray-700 shadow-lg table-responsive-container p-4">
-            
-            <!-- Campo de búsqueda -->
-            <div class="mb-4 relative">
-                <label for="search-input" class="sr-only">Buscar alumno...</label>
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <i class="fas fa-search text-gray-400"></i>
+        <!-- Barra de búsqueda y sugerencia -->
+        <div class="mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="relative w-full sm:max-w-md">
+                <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                    <i class="fas fa-search"></i>
                 </div>
-                <input type="search" id="search-input" class="form-element pl-10 pr-10" placeholder="Buscar alumno por nombre...">
-                <button id="search-clear-button" class="search-clear-button" title="Limpiar búsqueda">
+                <input type="search" id="search-input" class="form-element pl-10 pr-10 text-sm py-2" placeholder="Buscar por nombre de alumno...">
+                <button id="search-clear-button" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 hidden">
                     <i class="fas fa-times-circle"></i>
                 </button>
             </div>
-            
-            <table class="w-full text-left">
-                <thead class="border-b border-gray-600 text-orange-400">
-                    <tr>
-                         <!-- --- AJUSTE DE ANCHOS Y WRAP --- -->
-                        <th class="p-2 md:p-4 no-wrap w-12">#</th> 
-                        <th class="p-2 md:p-4 name-actions-header">Nombre y Acciones</th>
-                        <th class="p-2 md:p-4 no-wrap w-24">Edad</th> 
-                        <th class="p-2 md:p-4 hide-on-mobile w-28">Autorización Salida</th>
-                        <th class="p-2 md:p-4 hide-on-mobile guardian-header">Nombres Padres</th>
-                        <th class="p-2 md:p-4 contact-header">Móvil</th>
-                        <th class="p-2 md:p-4 contact-header">Email</th>
-                        <th class="p-2 md:p-4 hide-on-mobile notes-header">Llamadas</th>
-                        <th class="p-2 md:p-4 hide-on-mobile notes-header">Reuniones</th>
-                         <!-- --- FIN AJUSTE DE ANCHOS Y WRAP --- -->
-                    </tr>
-                </thead>
-                <tbody id="student-table-body">
-                    <tr>
-                        <td colspan="9" class="p-8 text-center text-gray-400">
-                            Aún no hay alumnado. Usa el botón "Importar Lista" o "Añadir Alumno".
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <p class="text-xs text-gray-400 self-end sm:self-center">
+                <i class="fas fa-info-circle text-orange-400 mr-1"></i> Pulsa en el nombre o en <i class="fas fa-id-card text-blue-400 mx-0.5"></i> para abrir el expediente completo.
+            </p>
+        </div>
+
+        <!-- Tabla de Alumnado -->
+        <main class="bg-gray-800/80 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-gray-900/70 border-b border-gray-700 text-orange-400 text-xs uppercase tracking-wider">
+                        <tr>
+                            <th class="p-3 text-center w-12 font-bold">#</th>
+                            <th class="p-3 font-bold min-w-[240px]">Alumno / Alumna</th>
+                            <!-- Columna en 2 líneas antes de Edad -->
+                            <th class="p-2 font-bold w-28 text-center leading-tight">Autorización<br>Salida</th>
+                            <th class="p-3 font-bold w-24 text-center">Edad</th>
+                            <th class="p-3 font-bold min-w-[200px]">Móvil de Contacto</th>
+                            <th class="p-3 font-bold min-w-[220px]">Correo Electrónico</th>
+                            <th class="p-3 font-bold text-center w-36">Expediente / Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-table-body" class="divide-y divide-gray-700/60 text-sm">
+                        <tr>
+                            <td colspan="7" class="p-8 text-center text-gray-400">
+                                Cargando alumnado...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </main>
     </div>
 
-    <!-- Modales (sin cambios estructurales) -->
-    <!-- ... resto de modales ... -->
-     <!-- Modal Importar -->
-    <div id="import-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-md p-6 relative">
-            <h2 class="text-2xl font-bold text-blue-400 mb-4">Importar Lista de Alumnado</h2>
-            <p class="text-gray-300 mb-4">Pega tu lista de alumnado aquí (un nombre por línea). Esto reemplazará la lista actual.</p>
-            <textarea id="student-list-input" class="form-element w-full h-48 mb-4" placeholder="Ana García López&#10;Benito Pérez Ruiz&#10;..."></textarea>
-            <div class="flex justify-end space-x-4">
-                <button id="process-import-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Importar Lista</button>
-                <button class="modal-close bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-5 rounded-md transition-colors">Cancelar</button>
+    <!-- Pie de página con Licencia Creative Commons (CC BY-ND 4.0) -->
+    <footer class="mt-8 py-4 border-t border-gray-800/90 text-center text-[11px] text-gray-400 bg-gray-950/40">
+        <div class="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1 text-gray-300 text-sm">
+                <i class="fab fa-creative-commons" title="Creative Commons"></i>
+                <i class="fab fa-creative-commons-by" title="Atribución requerida"></i>
+                <i class="fab fa-creative-commons-nd" title="Sin Derivadas (Prohibida la modificación)"></i>
             </div>
+            <span>
+                Esta obra está bajo una licencia 
+                <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 underline font-medium">
+                    Creative Commons Atribución-SinDerivadas 4.0 Internacional (CC BY-ND 4.0)
+                </a>.
+            </span>
+            <span class="hidden sm:inline text-gray-400">|</span>
+            <span class="text-gray-400">Se permite compartir citando la autoría, sin modificar la obra.</span>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: EXPEDIENTE COMPLETO DEL ALUMNO ==================== -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop overflow-y-auto">
+        <div class="bg-gray-800 border border-gray-600 rounded-2xl shadow-2xl w-full max-w-4xl p-6 relative my-8">
+            
+            <!-- Encabezado del modal -->
+            <div class="flex items-start justify-between pb-4 border-b border-gray-700">
+                <div>
+                    <span class="text-xs uppercase font-bold tracking-widest text-orange-400">Expediente de Tutoría</span>
+                    <h2 id="modal-student-name" class="text-2xl font-bold text-white mt-0.5">Nombre del Alumno</h2>
+                </div>
+                <button class="modal-close text-gray-400 hover:text-white text-xl p-1">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Formulario de expediente editable -->
+            <form id="quick-view-form" class="mt-5 space-y-6">
+                
+                <!-- Bloque 1: Datos Personales y Familiares -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-700/70">
+                    <h3 class="text-xs uppercase font-bold tracking-wider text-gray-300 mb-3 flex items-center gap-2">
+                        <i class="fas fa-user-circle text-orange-400"></i> Datos Personales y Familiares
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Nombre y Apellidos (*)</label>
+                            <input type="text" id="modal-input-name" data-field="name" class="form-element text-sm" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Edad</label>
+                            <select id="modal-input-edad" data-field="edad" class="form-element form-element-select text-sm font-semibold">
+                                <option value="">Sin definir</option>
+                                <option value="Menor">Menor</option>
+                                <option value="Mayor">Mayor</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Casillero: Autorización para ausentarse -->
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Autorización para ausentarse</label>
+                            <select id="modal-input-autorizacion" data-field="autorizacion" class="form-element form-element-select text-sm font-semibold text-green-400">
+                                <option value="No">No autorizado/a (No)</option>
+                                <option value="Sí">Autorizado/a a últimas horas (Sí ✓)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">Nombres de Padres / Tutores</label>
+                            <input type="text" id="modal-input-tutorNombre" data-field="tutorNombre" class="form-element text-sm" placeholder="Madre / Padre / Tutor...">
+                        </div>
+                        
+                        <!-- Teléfono Móvil con Titular -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs text-gray-400">Teléfono Móvil</label>
+                                <span class="text-[10px] text-orange-400 font-semibold uppercase">Titular</span>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <select id="modal-input-titularMovil" data-field="titularMovil" class="form-element form-element-select text-xs w-28 flex-shrink-0 bg-gray-700/90 text-orange-300 font-medium">
+                                    <option value="">¿De quién?</option>
+                                    <option value="Madre">Madre</option>
+                                    <option value="Padre">Padre</option>
+                                    <option value="Tutor/a">Tutor/a</option>
+                                    <option value="Ambos">Ambos</option>
+                                </select>
+                                <input type="tel" id="modal-input-tutorMovil" data-field="tutorMovil" class="form-element text-sm flex-grow font-mono" placeholder="600 000 000">
+                                <button type="button" id="modal-copy-phone" class="bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-2 rounded transition-colors" title="Copiar teléfono">
+                                    <i class="fas fa-clipboard text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Correo Electrónico con Titular -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs text-gray-400">Correo Electrónico</label>
+                                <span class="text-[10px] text-orange-400 font-semibold uppercase">Titular</span>
+                            </div>
+                            <div class="flex gap-1.5">
+                                <select id="modal-input-titularEmail" data-field="titularEmail" class="form-element form-element-select text-xs w-28 flex-shrink-0 bg-gray-700/90 text-orange-300 font-medium">
+                                    <option value="">¿De quién?</option>
+                                    <option value="Madre">Madre</option>
+                                    <option value="Padre">Padre</option>
+                                    <option value="Tutor/a">Tutor/a</option>
+                                    <option value="Ambos">Ambos</option>
+                                </select>
+                                <input type="email" id="modal-input-email" data-field="email" class="form-element text-sm flex-grow" placeholder="email@ejemplo.com">
+                                <button type="button" id="modal-copy-email" class="bg-gray-700 hover:bg-gray-600 text-gray-200 px-3 py-2 rounded transition-colors" title="Copiar correo">
+                                    <i class="fas fa-clipboard text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 2: Bitácora de Llamadas -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-700/70">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-gray-300 flex items-center gap-2">
+                            <i class="fas fa-phone-alt text-blue-400"></i> Registro de Llamadas Telefónicas
+                        </h3>
+                        <button type="button" id="btn-stamp-llamadas" class="bg-gray-700 hover:bg-gray-600 text-white text-xs px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition-colors">
+                            <i class="fas fa-clock text-orange-400"></i> Añadir Fecha y Hora
+                        </button>
+                    </div>
+                    <textarea id="modal-input-llamadas" data-field="llamadas" class="form-element log-textarea h-32" placeholder="Anotaciones de llamadas..."></textarea>
+                    
+                    <!-- Chips de plantillas rápidas para llamadas -->
+                    <div class="mt-2 flex flex-wrap gap-1.5 items-center">
+                        <span class="text-[11px] text-gray-400 mr-1">Plantillas rápidas:</span>
+                        <button type="button" class="template-chip" data-target="llamadas" data-text="Llamada por falta injustificada">Falta</button>
+                        <button type="button" class="template-chip" data-target="llamadas" data-text="No contesta llamada. Se reintentará">No contesta</button>
+                        <button type="button" class="template-chip" data-target="llamadas" data-text="Información sobre comportamiento y evolución">Evolución</button>
+                        <button type="button" class="template-chip" data-target="llamadas" data-text="Convocatoria a reunión de tutoría">Convocatoria reunión</button>
+                    </div>
+                </div>
+
+                <!-- Bloque 3: Bitácora de Reuniones -->
+                <div class="bg-gray-900/60 p-4 rounded-xl border border-gray-700/70">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-xs uppercase font-bold tracking-wider text-gray-300 flex items-center gap-2">
+                            <i class="fas fa-users text-teal-400"></i> Registro de Reuniones y Entrevistas
+                        </h3>
+                        <button type="button" id="btn-stamp-visitas" class="bg-gray-700 hover:bg-gray-600 text-white text-xs px-2.5 py-1 rounded font-medium flex items-center gap-1.5 transition-colors">
+                            <i class="fas fa-clock text-orange-400"></i> Añadir Fecha y Hora
+                        </button>
+                    </div>
+                    <textarea id="modal-input-visitas" data-field="visitas" class="form-element log-textarea h-32" placeholder="Acuerdos, actas o notas de reunión..."></textarea>
+                    
+                    <!-- Chips de plantillas rápidas para reuniones -->
+                    <div class="mt-2 flex flex-wrap gap-1.5 items-center">
+                        <span class="text-[11px] text-gray-400 mr-1">Plantillas rápidas:</span>
+                        <button type="button" class="template-chip" data-target="visitas" data-text="Reunión presencial con familia. Acuerdos: ">Presencial</button>
+                        <button type="button" class="template-chip" data-target="visitas" data-text="Reunión telemática con familia. Acuerdos: ">Telemática</button>
+                        <button type="button" class="template-chip" data-target="visitas" data-text="Compromiso pedagógico firmado por ambas partes">Compromiso</button>
+                        <button type="button" class="template-chip" data-target="visitas" data-text="Revisión de notas y tareas pendientes">Revisión notas</button>
+                    </div>
+                </div>
+
+                <!-- Botonera del modal -->
+                <div class="flex justify-between items-center pt-3 border-t border-gray-700">
+                    <button type="button" class="modal-close bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-5 rounded-lg text-sm transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="save-expediente-button" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg text-sm transition-colors shadow-lg flex items-center gap-2">
+                        <i class="fas fa-save"></i> Guardar Expediente
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
-    <!-- Modal Resetear -->
-     <div id="reset-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-md p-6 relative">
-            <h2 class="text-2xl font-bold text-red-500 mb-4">Confirmar Reseteo</h2>
-            <p class="text-gray-300 mb-6">¿Estás seguro de que quieres borrar toda la información? Esta acción no se puede deshacer.</p>
-            <div class="flex justify-end space-x-4">
-                <button id="confirm-reset-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Sí, Borrar Todo</button>
-                <button class="modal-close bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-5 rounded-md transition-colors">Cancelar</button>
-            </div>
-        </div>
-    </div>
-    <!-- Modal Alerta -->
-    <div id="alert-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-md p-6 relative">
-            <h2 id="alert-title" class="text-2xl font-bold text-orange-400 mb-4">Aviso</h2>
-            <p id="alert-message" class="text-gray-300 mb-6">Este es un mensaje de aviso.</p>
-            <div class="flex justify-end space-x-4">
-                <button class="modal-close bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Entendido</button>
-            </div>
-        </div>
-    </div>
-    <!-- Modal Añadir Alumno -->
+
+    <!-- Modal de Añadir Alumno -->
     <div id="add-student-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-2xl p-6 relative">
-            <h2 class="text-2xl font-bold text-green-400 mb-6">Añadir Nuevo Alumno/a</h2>
-            
-            <form id="add-student-form">
-                <div class="modal-body p-1"> <!-- Contenido del formulario -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                        <div>
-                            <label for="new-student-name" class="block text-sm font-medium text-gray-300 mb-1">Nombre Completo (*)</label>
-                            <input type="text" id="new-student-name" class="form-element" placeholder="Nombre y apellidos..." required>
-                        </div>
-                        <div>
-                            <label for="new-student-tutorNombre" class="block text-sm font-medium text-gray-300 mb-1">Nombres de los Padres/Tutores</label>
-                            <input type="text" id="new-student-tutorNombre" class="form-element" placeholder="Padre/Madre/Tutor...">
-                        </div>
-                        <div>
-                            <label for="new-student-edad" class="block text-sm font-medium text-gray-300 mb-1">Edad</label>
-                            <select id="new-student-edad" class="form-element form-element-select">
-                                <option value="">Seleccionar...</option>
-                                <option value="Menor de edad">Menor de edad</option>
-                                <option value="Mayor de edad">Mayor de edad</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="new-student-tutorMovil" class="block text-sm font-medium text-gray-300 mb-1">Móvil de contacto</label>
-                            <input type="tel" id="new-student-tutorMovil" class="form-element" placeholder="600 000 000...">
-                        </div>
-                        <div>
-                            <label for="new-student-autorizacion" class="block text-sm font-medium text-gray-300 mb-1">Autorización Salida</labe>
-                            <select id="new-student-autorizacion" class="form-element form-element-select">
-                                <option value="">Seleccionar...</option>
-                                <option value="Sí">Sí</option>
-                                <option value="No">No</option>
-                            </select>
-                        </div>
-                         <div>
-                            <label for="new-student-email" class="block text-sm font-medium text-gray-300 mb-1">Correo Electrónico</label>
-                            <input type="email" id="new-student-email" class="form-element" placeholder="email@ejemplo.com...">
-                        </div>
-                        <div class="md:col-span-2">
-                            <label for="new-student-llamadas" class="block text-sm font-medium text-gray-300 mb-1">Registro de Llamadas</ci>
-                            <textarea id="new-student-llamadas" class="form-element h-24" placeholder="Anotaciones sobre llamadas..."></textarea>
-                        </div>
-                         <div class="md:col-span-2">
-                            <label for="new-student-visitas" class="block text-sm font-medium text-gray-300 mb-1">Registro de Reuniones</label>
-                            <textarea id="new-student-visitas" class="form-element h-24" placeholder="Anotaciones sobre reuniones..."></textarea>
-                        </div>
+        <div class="bg-gray-800 border border-gray-600 rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-bold text-green-400 mb-4 flex items-center gap-2">
+                <i class="fas fa-user-plus"></i> Nuevo Alumno/a
+            </h2>
+            <form id="add-student-form" class="space-y-4">
+                <div>
+                    <label for="new-student-name" class="block text-xs font-semibold text-gray-300 mb-1">Nombre Completo (*)</label>
+                    <input type="text" id="new-student-name" class="form-element text-sm" placeholder="Ej: García Pérez, Lucía" required>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="new-student-autorizacion" class="block text-xs font-semibold text-gray-300 mb-1">Autoriz. salida</label>
+                        <select id="new-student-autorizacion" class="form-element form-element-select text-sm font-semibold">
+                            <option value="No">No</option>
+                            <option value="Sí">Sí</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="new-student-edad" class="block text-xs font-semibold text-gray-300 mb-1">Edad</label>
+                        <select id="new-student-edad" class="form-element form-element-select text-sm font-semibold">
+                            <option value="Menor">Menor</option>
+                            <option value="Mayor">Mayor</option>
+                            <option value="">Sin definir</option>
+                        </select>
                     </div>
                 </div>
+
+                <!-- Móvil en modal añadir -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Móvil de Contacto</label>
+                    <div class="flex gap-1.5">
+                        <select id="new-student-titularMovil" class="form-element form-element-select text-xs w-32 flex-shrink-0 bg-gray-700/90 text-orange-300 font-medium">
+                            <option value="">¿De quién?</option>
+                            <option value="Madre">Madre</option>
+                            <option value="Padre">Padre</option>
+                            <option value="Tutor/a">Tutor/a</option>
+                            <option value="Ambos">Ambos</option>
+                        </select>
+                        <input type="tel" id="new-student-tutorMovil" class="form-element text-sm flex-grow font-mono" placeholder="600 000 000">
+                    </div>
+                </div>
+
+                <!-- Email en modal añadir -->
+                <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Correo Electrónico</label>
+                    <div class="flex gap-1.5">
+                        <select id="new-student-titularEmail" class="form-element form-element-select text-xs w-32 flex-shrink-0 bg-gray-700/90 text-orange-300 font-medium">
+                            <option value="">¿De quién?</option>
+                            <option value="Madre">Madre</option>
+                            <option value="Padre">Padre</option>
+                            <option value="Tutor/a">Tutor/a</option>
+                            <option value="Ambos">Ambos</option>
+                        </select>
+                        <input type="email" id="new-student-email" class="form-element text-sm flex-grow" placeholder="ejemplo@correo.com">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-3 border-t border-gray-700">
+                    <button type="button" class="modal-close bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg text-sm">Cancelar</button>
+                    <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-lg text-sm">Añadir</button>
+                </div>
             </form>
-            
-            <div class="flex justify-end space-x-4 mt-6 pt-4 border-t border-gray-700">
-                <button id="save-new-student-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Guardar Alumno</button>
-                <button class="modal-close bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-5 rounded-md transition-colors">Cancelar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Importación -->
+    <div id="import-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
+        <div class="bg-gray-800 border border-gray-600 rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-bold text-blue-400 mb-3 flex items-center gap-2">
+                <i class="fas fa-file-import"></i> Importar Lista de Alumnado
+            </h2>
+            <p class="text-xs text-gray-300 mb-3">Pega la lista de alumnos (un nombre por línea). Los alumnos actuales se conservarán o actualizarán.</p>
+            <textarea id="student-list-input" class="form-element w-full h-44 text-sm font-mono mb-4" placeholder="García López, Ana&#10;Martínez Ruiz, Carlos&#10;Pérez Gil, Laura"></textarea>
+            <div class="flex justify-end gap-3">
+                <button type="button" class="modal-close bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg text-sm">Cancelar</button>
+                <button id="process-import-button" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-5 rounded-lg text-sm">Importar</button>
             </div>
         </div>
     </div>
-    <!-- Modal Eliminar -->
+
+    <!-- Modal de confirmación para Eliminar -->
     <div id="delete-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-md p-6 relative">
-            <h2 class="text-2xl font-bold text-red-500 mb-4">Confirmar Eliminación</h2>
-            <p class="text-gray-300 mb-6">¿Estás seguro de que quieres <strong class="text-red-400">eliminar permanentemente</strong> a este alumno y todos sus datos? Esta acción no se puede deshacer.</p>
-            <div class="flex justify-end space-x-4">
-                <button id="confirm-delete-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Sí, Eliminar</button>
-                <button id="cancel-delete-button" class="modal-close bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-5 rounded-md transition-colors">Cancelar</button>
+        <div class="bg-gray-800 border border-gray-600 rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-bold text-red-500 mb-3 flex items-center gap-2">
+                <i class="fas fa-exclamation-triangle"></i> Eliminar Alumno
+            </h2>
+            <p class="text-sm text-gray-300 mb-6">¿Estás seguro de que deseas eliminar permanentemente a este alumno y todas sus anotaciones? Esta acción no se puede deshacer.</p>
+            <div class="flex justify-end gap-3">
+                <button class="modal-close bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg text-sm">Cancelar</button>
+                <button id="confirm-delete-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-lg text-sm">Sí, Eliminar</button>
             </div>
         </div>
     </div>
 
-    <!-- --- MEJORA 7 & 14: HTML DEL MODAL DE FICHA RÁPIDA (Ahora con inputs) --- -->
-    <div id="quick-view-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
-        <div class="bg-gray-800 border border-gray-600 rounded-lg shadow-xl w-full max-w-2xl p-6 relative">
-            <h2 id="quick-view-title" class="text-2xl font-bold text-orange-400 mb-6">Ficha Rápida de [Alumno]</h2>
-            
-            <form id="quick-view-form">
-                <div class="modal-body p-1 space-y-4">
-                    <!-- Contenedor para los campos editables -->
-                    <div id="quick-view-fields-container" class="space-y-4">
-                        <!-- Aquí se generarán los campos dinámicamente -->
-                    </div>
-
-                    <!-- Registros (siempre editables con textarea) -->
-                    <div class="space-y-4 pt-4 border-t border-gray-700">
-                        <div>
-                            <label for="quick-view-llamadas-input" class="font-medium text-gray-400 mb-1 block">Registro de Llamadas</label>
-                            <textarea id="quick-view-llamadas-input" data-field="llamadas" class="form-element h-32 quick-view-log"></textarea>
-                        </div>
-                        <div>
-                            <label for="quick-view-visitas-input" class="font-medium text-gray-400 mb-1 block">Registro de Reuniones</label>
-                            <textarea id="quick-view-visitas-input" data-field="visitas" class="form-element h-32 quick-view-log"></textarea>
-                        </div>
-                    </div>
-                </div>
-            </form>
-            
-            <div class="flex justify-between items-center space-x-4 mt-6 pt-4 border-t border-gray-700">
-                 <button id="quick-view-cancel-button" class="bg-gray-600 hover:bg-gray-500 text-white font-bold py-2 px-5 rounded-md transition-colors">Cancelar</button>
-                 <button id="quick-view-save-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-md transition-colors">Guardar Cambios</button>
+    <!-- Modal de confirmación para Resetear -->
+    <div id="reset-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
+        <div class="bg-gray-800 border border-gray-600 rounded-xl shadow-2xl w-full max-w-md p-6 relative">
+            <h2 class="text-xl font-bold text-red-500 mb-3 flex items-center gap-2">
+                <i class="fas fa-radiation"></i> Borrar Todo el Registro
+            </h2>
+            <p class="text-sm text-gray-300 mb-6">Se borrarán todos los alumnos, llamadas, visitas y datos del curso guardados en este navegador. ¿Deseas continuar?</p>
+            <div class="flex justify-end gap-3">
+                <button class="modal-close bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-4 rounded-lg text-sm">Cancelar</button>
+                <button id="confirm-reset-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-5 rounded-lg text-sm">Borrar Todo</button>
             </div>
         </div>
     </div>
-    <!-- --- FIN MEJORA 7 & 14 --- -->
 
+    <!-- Modal de Alerta informativa -->
+    <div id="alert-modal" class="fixed inset-0 z-50 items-center justify-center hidden p-4 modal-backdrop">
+        <div class="bg-gray-800 border border-gray-600 rounded-xl shadow-2xl w-full max-w-sm p-6 relative text-center">
+            <h3 id="alert-title" class="text-xl font-bold text-orange-400 mb-2">Aviso</h3>
+            <p id="alert-message" class="text-sm text-gray-300 mb-6">Mensaje informativo.</p>
+            <button class="modal-close bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 rounded-lg text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
 
-    <!-- Input de fichero oculto para cargar JSON --><input type="file" id="json-file-input" class="hidden" accept=".json">
+    <!-- Elementos auxiliares ocultos -->
+    <input type="file" id="json-file-input" class="hidden" accept=".json">
+    <textarea id="clipboard-helper" class="absolute -left-full -top-full opacity-0 pointer-events-none"></textarea>
 
-    <!-- --- MEJORA 8: Área de portapapeles oculta --- -->
-    <textarea id="clipboard-helper" class="absolute -left-full -top-full"></textarea>
-    <!-- --- FIN MEJORA 8 --- -->
-
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // --- CONSTANTES Y REFERENCIAS ---
             const STORAGE_KEY = 'tutorStudentDataApp';
+            
+            // Campos de cabecera
             const courseYearInput = document.getElementById('courseYear');
             const tutorNameInput = document.getElementById('tutorName');
             const groupNameInput = document.getElementById('groupName');
             const centerNameInput = document.getElementById('centerName');
             const studentTableBody = document.getElementById('student-table-body');
-            const clipboardHelper = document.getElementById('clipboard-helper'); // MEJORA 8
+            const clipboardHelper = document.getElementById('clipboard-helper');
 
-            // --- MEJORA 8: CONSTANTES DE PLANTILLAS ---
-            const LOG_TEMPLATES = [
-                "Llamada (ausencia)", 
-                "Email enviado:", 
-                "Reunión programada:", 
-                "Falta injustificada",
-                "Recordatorio enviado:",
-                "No contesta:",
-                "Se informa de:"
-            ];
-            
-            // --- Modales ---
+            // Estadísticas
+            const statTotal = document.getElementById('stat-total');
+            const statActive = document.getElementById('stat-active');
+            const statInactive = document.getElementById('stat-inactive');
+
+            // Modales
+            const quickViewModal = document.getElementById('quick-view-modal');
+            const quickViewForm = document.getElementById('quick-view-form');
+            const addStudentModal = document.getElementById('add-student-modal');
+            const addStudentForm = document.getElementById('add-student-form');
             const importModal = document.getElementById('import-modal');
             const resetModal = document.getElementById('reset-modal');
             const alertModal = document.getElementById('alert-modal');
             const alertTitle = document.getElementById('alert-title');
             const alertMessage = document.getElementById('alert-message');
-            const addStudentModal = document.getElementById('add-student-modal');
             const deleteModal = document.getElementById('delete-modal');
-            
-            // --- MEJORA 7 & 14: CONSTANTES DE FICHA RÁPIDA (MODAL EDITABLE) ---
-            const quickViewModal = document.getElementById('quick-view-modal');
-            const quickViewTitle = document.getElementById('quick-view-title');
-            const quickViewForm = document.getElementById('quick-view-form'); // Formulario
-            const quickViewFieldsContainer = document.getElementById('quick-view-fields-container'); // Contenedor de campos
-            const quickViewLlamadasInput = document.getElementById('quick-view-llamadas-input'); // Textarea llamadas
-            const quickViewVisitasInput = document.getElementById('quick-view-visitas-input'); // Textarea visitas
-            const quickViewSaveButton = document.getElementById('quick-view-save-button');
-            const quickViewCancelButton = document.getElementById('quick-view-cancel-button');
-            
-            // --- Botones ---
+
+            // Botones cabecera
+            const addStudentButton = document.getElementById('add-student-button');
             const importButton = document.getElementById('import-button');
             const processImportButton = document.getElementById('process-import-button');
             const studentListInput = document.getElementById('student-list-input');
-            const resetButton = document.getElementById('reset-button');
-            const confirmResetButton = document.getElementById('confirm-reset-button');
             const exportCsvButton = document.getElementById('export-csv-button');
             const saveJsonButton = document.getElementById('save-json-button');
             const loadJsonButton = document.getElementById('load-json-button');
             const jsonFileInput = document.getElementById('json-file-input');
-            const addStudentButton = document.getElementById('add-student-button');
-            const saveNewStudentButton = document.getElementById('save-new-student-button');
-            const addStudentForm = document.getElementById('add-student-form');
+            const resetButton = document.getElementById('reset-button');
+            const confirmResetButton = document.getElementById('confirm-reset-button');
             const confirmDeleteButton = document.getElementById('confirm-delete-button');
-            const cancelDeleteButton = document.getElementById('cancel-delete-button');
-            const searchInput = document.getElementById('search-input'); // Para la Mejora 1
-            const searchClearButton = document.getElementById('search-clear-button'); // MEJORA 13
 
-            // --- DATOS GLOBALES ---
+            // Búsqueda
+            const searchInput = document.getElementById('search-input');
+            const searchClearButton = document.getElementById('search-clear-button');
+
+            // Estado global
             let appData = {
                 courseYear: '',
                 tutorName: '',
@@ -590,34 +580,39 @@
                 centerName: '',
                 students: {}
             };
-            let studentIdToDelete = null; 
-            let saveStatusTimer = null; 
-            let currentEditingStudentId = null; // MEJORA 14: Para saber a quién editamos en el modal
+            let currentEditingStudentId = null;
+            let studentIdToDelete = null;
+            let saveStatusTimer = null;
 
-            // --- LÓGICA DE GUARDADO/CARGA DE DATOS (localStorage) ---
-            
+            // Helper para comprobar si es menor
+            function isMinor(edad) {
+                return edad === 'Menor' || edad === 'Menor de edad';
+            }
+
+            // --- PERSISTENCIA Y GUARDADO ---
             function saveData() {
                 appData.courseYear = courseYearInput.value;
                 appData.tutorName = tutorNameInput.value;
                 appData.groupName = groupNameInput.value;
                 appData.centerName = centerNameInput.value;
-                
+
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 
                 const saveStatus = document.getElementById('save-status');
                 if (saveStatus) {
-                    clearTimeout(saveStatusTimer); 
-                    saveStatus.classList.remove('opacity-0'); 
+                    clearTimeout(saveStatusTimer);
+                    saveStatus.classList.remove('opacity-0');
                     saveStatusTimer = setTimeout(() => {
                         saveStatus.classList.add('opacity-0');
-                    }, 1500);
+                    }, 1200);
                 }
+                updateStats();
             }
 
             function updateStudentField(studentId, field, value) {
                 if (appData.students[studentId]) {
                     appData.students[studentId][field] = value;
-                    saveData(); 
+                    saveData();
                 }
             }
 
@@ -628,7 +623,7 @@
                         appData = JSON.parse(savedData);
                         if (!appData.students) appData.students = {};
                     } catch (e) {
-                        console.error("Error al parsear localStorage, reseteando datos.", e);
+                        console.error("Error al parsear datos:", e);
                         appData = { courseYear: '', tutorName: '', groupName: '', centerName: '', students: {} };
                     }
                 }
@@ -637,394 +632,49 @@
                 tutorNameInput.value = appData.tutorName || '';
                 groupNameInput.value = appData.groupName || '';
                 centerNameInput.value = appData.centerName || '';
+
                 renderStudentTable();
+                updateStats();
             }
 
-            // --- LÓGICA DE AVISOS ---
+            function updateStats() {
+                const studentsArray = Object.values(appData.students || {});
+                const total = studentsArray.length;
+                const active = studentsArray.filter(s => (s.status || 'active') === 'active').length;
+                const inactive = total - active;
+
+                if (statTotal) statTotal.textContent = total;
+                if (statActive) statActive.textContent = active;
+                if (statInactive) statInactive.textContent = inactive;
+            }
+
             function showAlert(message, title = 'Aviso', type = 'info') {
                 alertTitle.textContent = title;
                 alertMessage.textContent = message;
-                alertTitle.classList.remove('text-orange-400', 'text-red-500', 'text-green-500');
-                if (type === 'error') {
-                    alertTitle.classList.add('text-red-500');
-                } else if (type === 'success') {
-                    alertTitle.classList.add('text-green-500');
-                } else {
-                    alertTitle.classList.add('text-orange-400');
-                }
+                alertTitle.className = 'text-xl font-bold mb-2 ' + (type === 'error' ? 'text-red-500' : (type === 'success' ? 'text-green-400' : 'text-orange-400'));
                 alertModal.classList.remove('hidden');
                 alertModal.classList.add('flex');
             }
 
-            // --- RENDERIZADO DE LA TABLA ---
-            function renderStudentTable() {
-                studentTableBody.innerHTML = '';
-                const studentIds = appData.students ? Object.keys(appData.students) : [];
-
-                if (studentIds.length === 0) {
-                    studentTableBody.innerHTML = `
-                        <tr>
-                            <td colspan="9" class="p-8 text-center text-gray-400">
-                                Aún no hay alumnado. Usa el botón "Importar Lista" o "Añadir Alumno".
-                            </td>
-                        </tr>`;
+            function copyToClipboard(text, buttonElement) {
+                if (!text) {
+                    showAlert('No hay texto para copiar.', 'Portapapeles');
                     return;
                 }
-
-                const sortedStudentIds = studentIds.sort((a, b) => {
-                    const studentA = appData.students[a];
-                    const studentB = appData.students[b];
-                    const nameA = studentA?.name || '';
-                    const nameB = studentB?.name || '';
-                    return nameA.localeCompare(nameB); 
-                });
-                
-                sortedStudentIds.forEach((studentId, index) => {
-                    const studentData = appData.students[studentId];
-                    if (!studentData || !studentData.name) {
-                         console.warn(`Datos inválidos para el studentId: ${studentId}`);
-                        return;
+                clipboardHelper.value = text;
+                clipboardHelper.select();
+                try {
+                    document.execCommand('copy');
+                    if (buttonElement) {
+                        const originalHtml = buttonElement.innerHTML;
+                        buttonElement.innerHTML = '<i class="fas fa-check text-green-400"></i>';
+                        setTimeout(() => buttonElement.innerHTML = originalHtml, 1200);
                     }
-                    const newRow = createStudentRow(index + 1, studentId, studentData.name, studentData);
-                    studentTableBody.appendChild(newRow);
-                });
-
-                // Re-aplicar filtro si existe
-                const currentSearchText = searchInput.value;
-                if (currentSearchText) {
-                    const event = new Event('input', { bubbles: true }); // Asegurar que burbujee
-                    searchInput.dispatchEvent(event);
+                } catch (err) {
+                    showAlert('No se pudo copiar el texto.', 'Error', 'error');
                 }
             }
 
-            function createStudentRow(studentNumber, studentId, name, studentData = {}) {
-                const tr = document.createElement('tr');
-                tr.dataset.studentId = studentId;
-                const status = studentData.status || 'active';
-                tr.dataset.status = status;
-                tr.className = 'border-b border-gray-700 hover:bg-gray-700/50 transition-colors';
-                if (status === 'inactive') {
-                    tr.classList.add('student-inactive');
-                }
-                if (studentData.edad === 'Menor de edad') {
-                    tr.classList.add('student-underage');
-                }
-
-                const createCell = (content, extraClasses = '', label = '') => { 
-                    const td = document.createElement('td');
-                    td.className = `p-2 ${extraClasses}`; 
-                    if (label) td.dataset.label = label;
-                    td.appendChild(content);
-                    return td;
-                };
-
-                const createFormField = (tag, type, field, value) => {
-                    const el = document.createElement(tag);
-                    el.className = 'form-element text-sm'; 
-                    el.dataset.field = field;
-                    el.value = value || '';
-                    if (tag === 'input') el.type = type;
-                    
-                    if (tag === 'input') {
-                        switch (field) {
-                            case 'tutorNombre': el.placeholder = 'Padres...'; break; 
-                            case 'tutorMovil': el.placeholder = 'Móvil...'; break;
-                            case 'email': el.placeholder = 'Email...'; break;
-                            default: el.placeholder = '...';
-                        }
-                    }
-
-                    if (tag === 'select') {
-                        let options = [];
-                        if (field === 'edad') options = ['', 'Menor de edad', 'Mayor de edad'];
-                        if (field === 'autorizacion') options = ['', 'Sí', 'No'];
-                        el.innerHTML = options.map(opt => `<option value="${opt}">${opt || '...'}</option>`).join(''); 
-                        el.value = value || ''; 
-                    }
-                    
-                    const inputListener = (e) => {
-                        const newValue = e.target.value;
-                        updateStudentField(studentId, field, newValue);
-
-                        if (field === 'edad') {
-                            const row = el.closest('tr[data-student-id]');
-                            if (row) {
-                                if (newValue === 'Menor de edad') {
-                                    row.classList.add('student-underage');
-                                } else {
-                                    row.classList.remove('student-underage');
-                                }
-                            }
-                        }
-                    };
-
-                    if (field === 'tutorMovil' || field === 'email' || field === 'tutorNombre') {
-                        const container = document.createElement('div');
-                        container.className = 'flex items-center gap-1 w-full'; 
-                        
-                        el.classList.add('flex-grow'); 
-
-                        const copyButton = document.createElement('button');
-                        copyButton.className = 'copy-button flex-shrink-0 text-gray-400 hover:text-orange-400 transition-colors p-1 rounded-md'; 
-                        copyButton.type = "button";
-                        copyButton.innerHTML = '<i class="fas fa-clipboard"></i>'; 
-                        copyButton.title = 'Copiar al portapapeles';
-                        copyButton.addEventListener('click', () => copyToClipboard(el.value, copyButton));
-
-                        container.appendChild(el); 
-
-                        if (field === 'tutorMovil' || field === 'email') {
-                            const link = document.createElement('a');
-                            link.className = 'flex-shrink-0 text-gray-400 hover:text-orange-400 transition-colors p-1 rounded-md'; 
-                            link.target = '_blank';
-
-                            if (field === 'tutorMovil') {
-                                link.href = `tel:${value || ''}`;
-                                link.title = "Llamar al móvil";
-                                link.innerHTML = '<i class="fas fa-phone"></i>'; 
-                            } else { 
-                                link.href = `mailto:${value || ''}`;
-                                link.title = "Enviar email";
-                                link.innerHTML = '<i class="fas fa-envelope"></i>'; 
-                            }
-
-                            el.addEventListener('input', (e) => {
-                                inputListener(e); 
-                                const newValue = e.target.value;
-                                if (field === 'tutorMovil') {
-                                    link.href = `tel:${newValue}`;
-                                } else {
-                                    link.href = `mailto:${newValue}`;
-                                }
-                            });
-                            container.appendChild(link); 
-                        } else {
-                             el.addEventListener('input', inputListener); 
-                        }
-
-                        container.appendChild(copyButton); 
-                        return container; 
-                    } else {
-                        el.addEventListener('input', inputListener); 
-                        return el; 
-                    }
-                };
-                
-                // 0. Número
-                const tdNum = document.createElement('td');
-                tdNum.className = 'p-2 md:p-4 text-center text-gray-400 no-wrap'; 
-                tdNum.dataset.label = '#';
-                tdNum.textContent = studentNumber;
-                tr.appendChild(tdNum);
-
-                // --- AJUSTE RESPONSIVO: Celda Nombre y Acciones ---
-                const tdName = document.createElement('td');
-                tdName.className = 'p-2 font-medium text-white name-actions-cell'; 
-                tdName.dataset.label = 'Nombre y acciones';
-                
-                const nameContainer = document.createElement('div');
-                nameContainer.className = 'flex flex-wrap sm:flex-nowrap items-center gap-2'; 
-
-                const nameSpan = document.createElement('span');
-                nameSpan.textContent = name;
-                nameSpan.dataset.field = "name";
-                nameSpan.className = 'p-1 rounded-md inline-block flex-grow min-w-0 whitespace-normal break-words leading-tight'; 
-                nameSpan.title = `${name} (clic para editar)`; 
-                nameSpan.classList.add('cursor-pointer', 'hover:bg-gray-700/50');
-                
-                nameSpan.addEventListener('click', () => {
-                    const currentName = appData.students[studentId].name;
-                    const newName = prompt('Editar nombre del alumno:', currentName); 
-                    
-                    if (newName && newName.trim() !== '' && newName.trim() !== currentName) {
-                        const newNameTrimmed = newName.trim();
-                        const existingNames = Object.values(appData.students)
-                            .filter(s => s.name.toLowerCase() !== currentName.toLowerCase())
-                            .map(s => s.name.toLowerCase());
-
-                        if (existingNames.includes(newNameTrimmed.toLowerCase())) {
-                            alert('Error: Ya existe OTRO alumno con este nombre.');
-                            return;
-                        }
-                        
-                        updateStudentField(studentId, 'name', newNameTrimmed);
-                        nameSpan.textContent = newNameTrimmed; 
-                        nameSpan.title = `${newNameTrimmed} (clic para editar)`; 
-                    }
-                });
-                
-                const actionsContainer = document.createElement('div');
-                actionsContainer.className = 'flex items-center flex-shrink-0 sm:ml-auto gap-1'; 
-
-                const deleteButton = document.createElement('button');
-                deleteButton.className = 'text-gray-400 hover:text-red-500 transition-colors px-1 py-1 rounded-md'; 
-                deleteButton.type = "button";
-                deleteButton.innerHTML = '<i class="fas fa-trash-alt"></i>'; 
-                deleteButton.title = 'Eliminar alumno permanentemente';
-                deleteButton.addEventListener('click', () => openDeleteModal(studentId));
-                actionsContainer.appendChild(deleteButton); 
-
-                const quickViewButton = document.createElement('button');
-                quickViewButton.className = 'text-gray-400 hover:text-blue-400 transition-colors px-1 py-1 rounded-md'; 
-                quickViewButton.type = "button";
-                quickViewButton.innerHTML = '<i class="fas fa-eye"></i>'; 
-                quickViewButton.title = 'Ver/Editar ficha rápida'; 
-                quickViewButton.addEventListener('click', () => openQuickView(studentId));
-                actionsContainer.appendChild(quickViewButton); 
-
-                const archiveButton = document.createElement('button');
-                archiveButton.className = 'text-gray-400 hover:text-orange-400 transition-colors px-1 py-1 rounded-md'; 
-                archiveButton.type = "button";
-                if (status === 'active') {
-                    archiveButton.innerHTML = '<i class="fas fa-archive"></i>'; 
-                    archiveButton.title = 'Archivar alumno';
-                } else {
-                    archiveButton.innerHTML = '<i class="fas fa-undo"></i>'; 
-                    archiveButton.title = 'Reactivar alumno';
-                }
-                archiveButton.addEventListener('click', () => toggleStudentStatus(tr)); 
-                actionsContainer.appendChild(archiveButton); 
-
-                nameContainer.appendChild(nameSpan);
-                nameContainer.appendChild(actionsContainer); 
-                
-                tdName.appendChild(nameContainer);
-                tr.appendChild(tdName);
-                // --- FIN AJUSTE RESPONSIVO ---
-
-                // 2-6. Campos de formulario
-                tr.appendChild(createCell(createFormField('select', '', 'edad', studentData.edad), 'no-wrap', 'Edad')); 
-                tr.appendChild(createCell(createFormField('select', '', 'autorizacion', studentData.autorizacion), 'hide-on-mobile no-wrap', 'Autorización salida')); 
-                tr.appendChild(createCell(createFormField('input', 'text', 'tutorNombre', studentData.tutorNombre), 'hide-on-mobile guardian-cell', 'Nombres padres')); 
-                tr.appendChild(createCell(createFormField('input', 'tel', 'tutorMovil', studentData.tutorMovil), 'contact-cell', 'Móvil'));
-                tr.appendChild(createCell(createFormField('input', 'email', 'email', studentData.email), 'contact-cell', 'Email'));
-
-                // --- AJUSTE RESPONSIVO: Textareas ---
-                 const createTimestampTextarea = (field, value, label) => {
-                    const td = document.createElement('td');
-                    td.className = 'p-2 align-top hide-on-mobile notes-cell'; 
-                    td.dataset.label = label;
-                    
-                    const container = document.createElement('div');
-                    container.className = 'textarea-container';
-                    const textarea = document.createElement('textarea');
-                    textarea.className = 'form-element h-24 text-sm'; 
-                    textarea.dataset.field = field;
-                    textarea.placeholder = 'Añadir fecha/plantilla...'; 
-                    textarea.value = value || '';
-                    
-                    textarea.addEventListener('input', (e) => {
-                        updateStudentField(studentId, field, e.target.value);
-                    });
-
-                    const button = document.createElement('button');
-                    button.className = 'add-timestamp-button';
-                    button.type = "button";
-                    button.title = 'Añadir Fecha y Hora Actual';
-                    button.innerHTML = '<i class="fas fa-clock"></i> Añadir Fecha';
-                    
-                    button.addEventListener('click', () => addTimestamp(textarea, studentId, field));
-
-                    container.appendChild(textarea);
-                    container.appendChild(button);
-                    td.appendChild(container); 
-
-                    const templatesContainer = document.createElement('div');
-                    templatesContainer.className = 'mt-1 flex flex-wrap gap-1';
-
-                    LOG_TEMPLATES.forEach(templateText => {
-                        const templateButton = document.createElement('button');
-                        templateButton.type = "button";
-                        templateButton.className = 'template-button';
-                        templateButton.textContent = templateText;
-                        templateButton.title = `Añadir plantilla: "${templateText}"`;
-                        
-                        templateButton.addEventListener('click', () => {
-                            const timestamp = getTimestamp();
-                            const newLine = textarea.value.trim() === '' ? '' : '\n';
-                            const newEntry = `${newLine}${timestamp}${templateText} `; 
-                            
-                            textarea.value += newEntry;
-                            textarea.focus();
-                            textarea.scrollTop = textarea.scrollHeight; 
-                            
-                            updateStudentField(studentId, field, textarea.value);
-                        });
-                        
-                        templatesContainer.appendChild(templateButton);
-                    });
-
-                    td.appendChild(templatesContainer); 
-                    return td;
-                };
-                // --- FIN AJUSTE RESPONSIVO ---
-
-                // 7. Registro de Llamadas
-                tr.appendChild(createTimestampTextarea('llamadas', studentData.llamadas, 'Llamadas'));
-                // 8. Registro de Visitas
-                tr.appendChild(createTimestampTextarea('visitas', studentData.visitas, 'Reuniones'));
-                
-                return tr;
-            }
-
-            // --- MEJORA 7 & 14: FUNCIÓN PARA ABRIR Y POBLAR LA FICHA RÁPIDA (MODAL EDITABLE) ---
-            function openQuickView(studentId) {
-                currentEditingStudentId = studentId; // Guardar ID para el guardado
-                const student = appData.students[studentId];
-                if (!student) return;
-
-                quickViewTitle.textContent = `Ficha Rápida: ${student.name || '(Sin nombre)'}`;
-                quickViewFieldsContainer.innerHTML = ''; // Limpiar campos anteriores
-
-                // Definir los campos a mostrar/editar (excluyendo nombre, llamadas, visitas)
-                const fields = [
-                    { id: 'edad', label: 'Edad', type: 'select', options: ['', 'Menor de edad', 'Mayor de edad'] },
-                    { id: 'autorizacion', label: 'Autorización Salida', type: 'select', options: ['', 'Sí', 'No'] },
-                    { id: 'tutorNombre', label: 'Nombres Padres/Tutores', type: 'text' },
-                    { id: 'tutorMovil', label: 'Móvil Contacto', type: 'tel' },
-                    { id: 'email', label: 'Correo Electrónico', type: 'email' }
-                ];
-
-                // Crear dinámicamente los campos en el modal
-                fields.forEach(fieldInfo => {
-                    const div = document.createElement('div');
-                    const label = document.createElement('label');
-                    label.htmlFor = `quick-view-${fieldInfo.id}-input`;
-                    label.className = 'block text-sm font-medium text-gray-300 mb-1';
-                    label.textContent = fieldInfo.label;
-                    
-                    let inputElement;
-                    if (fieldInfo.type === 'select') {
-                        inputElement = document.createElement('select');
-                        inputElement.className = 'form-element form-element-select';
-                        inputElement.innerHTML = fieldInfo.options.map(opt => `<option value="${opt}">${opt || 'Seleccionar...'}</option>`).join('');
-                    } else {
-                        inputElement = document.createElement('input');
-                        inputElement.type = fieldInfo.type;
-                        inputElement.className = 'form-element';
-                        inputElement.placeholder = fieldInfo.label + '...';
-                    }
-                    inputElement.id = `quick-view-${fieldInfo.id}-input`;
-                    inputElement.dataset.field = fieldInfo.id; // Guardar el nombre del campo
-                    inputElement.value = student[fieldInfo.id] || ''; // Poblar con datos actuales
-
-                    div.appendChild(label);
-                    div.appendChild(inputElement);
-                    quickViewFieldsContainer.appendChild(div);
-                });
-
-
-                // Poblar los textareas de logs
-                quickViewLlamadasInput.value = student.llamadas || '';
-                quickViewVisitasInput.value = student.visitas || '';
-
-                // Mostrar el modal
-                quickViewModal.classList.remove('hidden');
-                quickViewModal.classList.add('flex');
-            }
-            // --- FIN MEJORA 7 & 14 ---
-
-            // --- MEJORA 8: FUNCIONES HELPER (TIMESTAMP Y COPIAR) ---
             function getTimestamp() {
                 const now = new Date();
                 const day = String(now.getDate()).padStart(2, '0');
@@ -1035,227 +685,380 @@
                 return `${day}/${month}/${year} ${hours}:${minutes} - `;
             }
 
-            function copyToClipboard(text, buttonElement) {
-                // Usar el textarea helper para asegurar la compatibilidad
-                clipboardHelper.value = text || ''; // Asegurar que no sea null/undefined
-                clipboardHelper.select();
-                try {
-                    // Usar document.execCommand como fallback para iframes
-                    document.execCommand('copy');
+            // --- RENDERIZADO DE LA TABLA ---
+            function renderStudentTable() {
+                studentTableBody.innerHTML = '';
+                const studentIds = Object.keys(appData.students || {});
+
+                if (studentIds.length === 0) {
+                    studentTableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" class="p-8 text-center text-gray-400">
+                                <i class="fas fa-user-graduate text-3xl mb-2 text-gray-600 block"></i>
+                                No hay alumnado registrado todavía. Usa el botón "Añadir Alumno" o "Importar Lista".
+                            </td>
+                        </tr>`;
+                    updateStats();
+                    return;
+                }
+
+                // Orden alfabético por nombre
+                const sortedIds = studentIds.sort((a, b) => {
+                    const nameA = appData.students[a]?.name || '';
+                    const nameB = appData.students[b]?.name || '';
+                    return nameA.localeCompare(nameB);
+                });
+
+                sortedIds.forEach((studentId, index) => {
+                    const student = appData.students[studentId];
+                    if (!student || !student.name) return;
+
+                    const tr = document.createElement('tr');
+                    tr.dataset.studentId = studentId;
+                    const status = student.status || 'active';
+                    const studentIsMinor = isMinor(student.edad);
+
+                    tr.className = 'hover:bg-gray-700/40 transition-colors border-b border-gray-700/50 ' + 
+                                  (status === 'inactive' ? 'student-inactive ' : '') +
+                                  (studentIsMinor ? 'student-underage' : '');
+
+                    // 1. Número
+                    const tdNum = document.createElement('td');
+                    tdNum.className = 'p-3 text-center text-gray-400 font-mono text-xs';
+                    tdNum.textContent = index + 1;
+                    tr.appendChild(tdNum);
+
+                    // 2. Alumno/a (Nombre + Distintivo Menor si corresponde)
+                    const tdName = document.createElement('td');
+                    tdName.className = 'p-3';
+
+                    const nameWrap = document.createElement('div');
+                    nameWrap.className = 'flex items-center gap-2 cursor-pointer group';
+                    nameWrap.title = 'Hacer clic para abrir expediente completo';
+                    nameWrap.addEventListener('click', () => openQuickView(studentId));
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'font-medium text-white group-hover:text-orange-400 transition-colors student-name-text';
+                    nameSpan.textContent = student.name;
+                    nameWrap.appendChild(nameSpan);
+
+                    const minorBadge = document.createElement('span');
+                    minorBadge.className = 'minor-tag text-[10px] font-black tracking-wider px-1.5 py-0.5 rounded bg-red-600/30 text-red-300 border border-red-500 shadow-sm uppercase ' + (studentIsMinor ? '' : 'hidden');
+                    minorBadge.textContent = 'Menor';
+                    nameWrap.appendChild(minorBadge);
+
+                    tdName.appendChild(nameWrap);
+                    tr.appendChild(tdName);
+
+                    // 3. NUEVO: Autorización de Salida (Sí / No) justo antes de Edad
+                    const tdAutoriz = document.createElement('td');
+                    tdAutoriz.className = 'p-3 text-center';
+                    const selectAutoriz = document.createElement('select');
+                    const hasAutoriz = (student.autorizacion === 'Sí' || student.justificante === 'Sí') ? 'Sí' : 'No';
                     
-                    // Feedback Visual
-                    if (buttonElement) {
-                        const originalIcon = buttonElement.innerHTML;
-                        buttonElement.innerHTML = '<i class="fas fa-check text-green-500"></i>'; // Icono más pequeño
-                        buttonElement.classList.add('copied');
-                        buttonElement.disabled = true;
-                        setTimeout(() => {
-                            buttonElement.innerHTML = originalIcon;
-                            buttonElement.classList.remove('copied');
-                            buttonElement.disabled = false;
-                        }, 1500);
-                    }
-                } catch (err) {
-                    console.error('Fallo al copiar: ', err);
-                    showAlert('No se pudo copiar el texto.', 'Error', 'error');
+                    selectAutoriz.className = 'form-element form-element-select text-xs py-1 px-2 w-20 text-center font-bold ' + 
+                                             (hasAutoriz === 'Sí' ? 'text-green-400 border-green-700/60' : 'text-gray-300');
+                    selectAutoriz.innerHTML = `
+                        <option value="No" ${hasAutoriz === 'No' ? 'selected' : ''}>No</option>
+                        <option value="Sí" ${hasAutoriz === 'Sí' ? 'selected' : ''}>Sí</option>
+                    `;
+
+                    selectAutoriz.addEventListener('change', (e) => {
+                        const val = e.target.value;
+                        updateStudentField(studentId, 'autorizacion', val);
+                        updateStudentField(studentId, 'justificante', val);
+                        if (val === 'Sí') {
+                            selectAutoriz.classList.add('text-green-400', 'border-green-700/60');
+                            selectAutoriz.classList.remove('text-gray-300');
+                        } else {
+                            selectAutoriz.classList.remove('text-green-400', 'border-green-700/60');
+                            selectAutoriz.classList.add('text-gray-300');
+                        }
+                    });
+                    tdAutoriz.appendChild(selectAutoriz);
+                    tr.appendChild(tdAutoriz);
+
+                    // 4. Edad (Menor / Mayor)
+                    const tdEdad = document.createElement('td');
+                    tdEdad.className = 'p-3 text-center';
+                    const selectEdad = document.createElement('select');
+                    selectEdad.className = 'form-element form-element-select text-xs py-1 px-2 w-24 text-center font-semibold';
+                    
+                    const normalizedEdad = isMinor(student.edad) ? 'Menor' : (student.edad === 'Mayor' || student.edad === 'Mayor de edad' ? 'Mayor' : '');
+                    selectEdad.innerHTML = `
+                        <option value="">--</option>
+                        <option value="Menor" ${normalizedEdad === 'Menor' ? 'selected' : ''}>Menor</option>
+                        <option value="Mayor" ${normalizedEdad === 'Mayor' ? 'selected' : ''}>Mayor</option>
+                    `;
+
+                    selectEdad.addEventListener('change', (e) => {
+                        const val = e.target.value;
+                        updateStudentField(studentId, 'edad', val);
+                        if (val === 'Menor') {
+                            tr.classList.add('student-underage');
+                            minorBadge.classList.remove('hidden');
+                        } else {
+                            tr.classList.remove('student-underage');
+                            minorBadge.classList.add('hidden');
+                        }
+                    });
+                    tdEdad.appendChild(selectEdad);
+                    tr.appendChild(tdEdad);
+
+                    // 5. Móvil de Contacto con Selector de Titular encima
+                    const tdMovil = document.createElement('td');
+                    tdMovil.className = 'p-3';
+                    const movilWrapper = document.createElement('div');
+                    movilWrapper.className = 'flex flex-col gap-1';
+
+                    const titularMovilSelect = document.createElement('select');
+                    titularMovilSelect.className = 'form-element form-element-select text-[11px] py-0.5 px-2 h-6 bg-gray-900/80 text-orange-300 border-gray-600 font-medium';
+                    titularMovilSelect.innerHTML = `
+                        <option value="">Titular: Sin definir</option>
+                        <option value="Madre" ${student.titularMovil === 'Madre' ? 'selected' : ''}>Madre</option>
+                        <option value="Padre" ${student.titularMovil === 'Padre' ? 'selected' : ''}>Padre</option>
+                        <option value="Tutor/a" ${student.titularMovil === 'Tutor/a' ? 'selected' : ''}>Tutor/a</option>
+                        <option value="Ambos" ${student.titularMovil === 'Ambos' ? 'selected' : ''}>Ambos</option>
+                    `;
+                    titularMovilSelect.addEventListener('change', (e) => updateStudentField(studentId, 'titularMovil', e.target.value));
+
+                    const movilInputRow = document.createElement('div');
+                    movilInputRow.className = 'flex items-center gap-1.5';
+
+                    const movilInput = document.createElement('input');
+                    movilInput.type = 'tel';
+                    movilInput.className = 'form-element text-xs py-1.5 flex-grow font-mono';
+                    movilInput.placeholder = '600 000 000...';
+                    movilInput.value = student.tutorMovil || '';
+                    movilInput.addEventListener('change', (e) => updateStudentField(studentId, 'tutorMovil', e.target.value));
+
+                    const copyPhoneBtn = document.createElement('button');
+                    copyPhoneBtn.type = 'button';
+                    copyPhoneBtn.className = 'p-1.5 rounded text-gray-400 hover:text-orange-400 hover:bg-gray-700 transition-colors flex-shrink-0';
+                    copyPhoneBtn.title = 'Copiar teléfono';
+                    copyPhoneBtn.innerHTML = '<i class="fas fa-clipboard text-xs"></i>';
+                    copyPhoneBtn.addEventListener('click', () => copyToClipboard(student.tutorMovil, copyPhoneBtn));
+
+                    movilInputRow.appendChild(movilInput);
+                    movilInputRow.appendChild(copyPhoneBtn);
+
+                    movilWrapper.appendChild(titularMovilSelect);
+                    movilWrapper.appendChild(movilInputRow);
+                    tdMovil.appendChild(movilWrapper);
+                    tr.appendChild(tdMovil);
+
+                    // 6. Correo Electrónico con Selector de Titular encima
+                    const tdEmail = document.createElement('td');
+                    tdEmail.className = 'p-3';
+                    const emailWrapper = document.createElement('div');
+                    emailWrapper.className = 'flex flex-col gap-1';
+
+                    const titularEmailSelect = document.createElement('select');
+                    titularEmailSelect.className = 'form-element form-element-select text-[11px] py-0.5 px-2 h-6 bg-gray-900/80 text-orange-300 border-gray-600 font-medium';
+                    titularEmailSelect.innerHTML = `
+                        <option value="">Titular: Sin definir</option>
+                        <option value="Madre" ${student.titularEmail === 'Madre' ? 'selected' : ''}>Madre</option>
+                        <option value="Padre" ${student.titularEmail === 'Padre' ? 'selected' : ''}>Padre</option>
+                        <option value="Tutor/a" ${student.titularEmail === 'Tutor/a' ? 'selected' : ''}>Tutor/a</option>
+                        <option value="Ambos" ${student.titularEmail === 'Ambos' ? 'selected' : ''}>Ambos</option>
+                    `;
+                    titularEmailSelect.addEventListener('change', (e) => updateStudentField(studentId, 'titularEmail', e.target.value));
+
+                    const emailInputRow = document.createElement('div');
+                    emailInputRow.className = 'flex items-center gap-1.5';
+
+                    const emailInput = document.createElement('input');
+                    emailInput.type = 'email';
+                    emailInput.className = 'form-element text-xs py-1.5 flex-grow';
+                    emailInput.placeholder = 'ejemplo@correo.com...';
+                    emailInput.value = student.email || '';
+                    emailInput.addEventListener('change', (e) => updateStudentField(studentId, 'email', e.target.value));
+
+                    const copyEmailBtn = document.createElement('button');
+                    copyEmailBtn.type = 'button';
+                    copyEmailBtn.className = 'p-1.5 rounded text-gray-400 hover:text-orange-400 hover:bg-gray-700 transition-colors flex-shrink-0';
+                    copyEmailBtn.title = 'Copiar correo';
+                    copyEmailBtn.innerHTML = '<i class="fas fa-clipboard text-xs"></i>';
+                    copyEmailBtn.addEventListener('click', () => copyToClipboard(student.email, copyEmailBtn));
+
+                    emailInputRow.appendChild(emailInput);
+                    emailInputRow.appendChild(copyEmailBtn);
+
+                    emailWrapper.appendChild(titularEmailSelect);
+                    emailWrapper.appendChild(emailInputRow);
+                    tdEmail.appendChild(emailWrapper);
+                    tr.appendChild(tdEmail);
+
+                    // 7. Botones de acción
+                    const tdAcciones = document.createElement('td');
+                    tdAcciones.className = 'p-3 text-center';
+                    const actionsWrap = document.createElement('div');
+                    actionsWrap.className = 'flex items-center justify-center gap-1';
+
+                    // Ver / Editar Expediente Completo
+                    const openCardBtn = document.createElement('button');
+                    openCardBtn.type = 'button';
+                    openCardBtn.className = 'p-2 rounded-lg text-blue-400 hover:text-white hover:bg-blue-600 transition-all';
+                    openCardBtn.title = 'Abrir expediente de tutoría';
+                    openCardBtn.innerHTML = '<i class="fas fa-id-card"></i>';
+                    openCardBtn.addEventListener('click', () => openQuickView(studentId));
+
+                    // Archivar / Reactivar
+                    const archiveBtn = document.createElement('button');
+                    archiveBtn.type = 'button';
+                    archiveBtn.className = 'p-2 rounded-lg text-gray-400 hover:text-orange-400 hover:bg-gray-700 transition-all';
+                    archiveBtn.title = status === 'active' ? 'Archivar alumno' : 'Reactivar alumno';
+                    archiveBtn.innerHTML = status === 'active' ? '<i class="fas fa-archive"></i>' : '<i class="fas fa-undo"></i>';
+                    archiveBtn.addEventListener('click', () => toggleStudentStatus(studentId));
+
+                    // Eliminar
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-gray-700 transition-all';
+                    delBtn.title = 'Eliminar permanentemente';
+                    delBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+                    delBtn.addEventListener('click', () => {
+                        studentIdToDelete = studentId;
+                        deleteModal.classList.remove('hidden');
+                        deleteModal.classList.add('flex');
+                    });
+
+                    actionsWrap.appendChild(openCardBtn);
+                    actionsWrap.appendChild(archiveBtn);
+                    actionsWrap.appendChild(delBtn);
+                    tdAcciones.appendChild(actionsWrap);
+                    tr.appendChild(tdAcciones);
+
+                    studentTableBody.appendChild(tr);
+                });
+
+                // Si hay filtro activo, aplicarlo
+                const query = searchInput.value.trim().toLowerCase();
+                if (query) {
+                    filterRows(query);
                 }
-                // Limpiar
-                clipboardHelper.value = '';
+                updateStats();
             }
-            // --- FIN MEJORA 8 ---
 
+            // --- GESTIÓN DEL EXPEDIENTE COMPLETO (MODAL CENTRAL) ---
+            function openQuickView(studentId) {
+                currentEditingStudentId = studentId;
+                const student = appData.students[studentId];
+                if (!student) return;
 
-            // --- MEJORA 10: toggleStudentStatus MODIFICADO ---
-            function toggleStudentStatus(rowElement) {
-                const studentId = rowElement.dataset.studentId;
-                if (!appData.students[studentId]) return; // Comprobación extra
+                document.getElementById('modal-student-name').textContent = student.name || 'Sin nombre';
+                document.getElementById('modal-input-name').value = student.name || '';
                 
-                const currentStatus = appData.students[studentId].status || 'active';
-                const newStatus = (currentStatus === 'active') ? 'inactive' : 'active';
-                
-                // Actualizar el estado en appData primero
-                appData.students[studentId].status = newStatus;
-                saveData(); // Guardar el cambio
+                const normalizedEdad = isMinor(student.edad) ? 'Menor' : (student.edad === 'Mayor' || student.edad === 'Mayor de edad' ? 'Mayor' : '');
+                document.getElementById('modal-input-edad').value = normalizedEdad;
 
-                // Actualizar la clase CSS de la fila
-                if (newStatus === 'inactive') {
-                    rowElement.classList.add('student-inactive');
-                } else {
-                    rowElement.classList.remove('student-inactive');
-                }
+                // Casillero de autorización para ausentarse
+                const hasAutoriz = (student.autorizacion === 'Sí' || student.justificante === 'Sí') ? 'Sí' : 'No';
+                document.getElementById('modal-input-autorizacion').value = hasAutoriz;
 
-                // Actualizar el botón de archivar/desarchivar en esa fila
-                const button = rowElement.querySelector('button[title*="Archivar"], button[title*="Reactivar"]');
-                if (button) {
-                     if (newStatus === 'inactive') {
-                        button.innerHTML = '<i class="fas fa-undo"></i>'; // Icono más pequeño
-                        button.title = 'Reactivar alumno';
-                    } else {
-                        button.innerHTML = '<i class="fas fa-archive"></i>'; // Icono más pequeño
-                        button.title = 'Archivar alumno';
-                    }
-                }
-            }
-            // --- FIN MEJORA 10 ---
-            
-            function openDeleteModal(studentId) {
-                studentIdToDelete = studentId;
-                deleteModal.classList.remove('hidden');
-                deleteModal.classList.add('flex');
+                document.getElementById('modal-input-tutorNombre').value = student.tutorNombre || '';
+                document.getElementById('modal-input-titularMovil').value = student.titularMovil || '';
+                document.getElementById('modal-input-tutorMovil').value = student.tutorMovil || '';
+                document.getElementById('modal-input-titularEmail').value = student.titularEmail || '';
+                document.getElementById('modal-input-email').value = student.email || '';
+                document.getElementById('modal-input-llamadas').value = student.llamadas || '';
+                document.getElementById('modal-input-visitas').value = student.visitas || '';
+
+                quickViewModal.classList.remove('hidden');
+                quickViewModal.classList.add('flex');
             }
 
-            function deleteStudent() {
-                if (studentIdToDelete) {
-                    delete appData.students[studentIdToDelete]; 
+            // Guardar cambios desde el modal de expediente
+            quickViewForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!currentEditingStudentId || !appData.students[currentEditingStudentId]) return;
+
+                const student = appData.students[currentEditingStudentId];
+                const newName = document.getElementById('modal-input-name').value.trim();
+
+                if (!newName) {
+                    showAlert('El nombre no puede estar vacío.', 'Error', 'error');
+                    return;
+                }
+
+                student.name = newName;
+                student.edad = document.getElementById('modal-input-edad').value;
+                const autorizVal = document.getElementById('modal-input-autorizacion').value;
+                student.autorizacion = autorizVal;
+                student.justificante = autorizVal;
+                student.tutorNombre = document.getElementById('modal-input-tutorNombre').value.trim();
+                student.titularMovil = document.getElementById('modal-input-titularMovil').value;
+                student.tutorMovil = document.getElementById('modal-input-tutorMovil').value.trim();
+                student.titularEmail = document.getElementById('modal-input-titularEmail').value;
+                student.email = document.getElementById('modal-input-email').value.trim();
+                student.llamadas = document.getElementById('modal-input-llamadas').value;
+                student.visitas = document.getElementById('modal-input-visitas').value;
+
+                saveData();
+                renderStudentTable();
+
+                quickViewModal.classList.add('hidden');
+                quickViewModal.classList.remove('flex');
+                currentEditingStudentId = null;
+            });
+
+            // Botones de estampado de fecha en el modal
+            document.getElementById('btn-stamp-llamadas').addEventListener('click', () => {
+                const txt = document.getElementById('modal-input-llamadas');
+                const stamp = getTimestamp();
+                txt.value = (txt.value.trim() ? txt.value + '\n' : '') + stamp;
+                txt.focus();
+            });
+
+            document.getElementById('btn-stamp-visitas').addEventListener('click', () => {
+                const txt = document.getElementById('modal-input-visitas');
+                const stamp = getTimestamp();
+                txt.value = (txt.value.trim() ? txt.value + '\n' : '') + stamp;
+                txt.focus();
+            });
+
+            // Inserción de plantillas en el modal
+            document.querySelectorAll('.template-chip').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.target;
+                    const text = btn.dataset.text;
+                    const txtArea = document.getElementById(`modal-input-${target}`);
+                    const stamp = getTimestamp();
+                    txtArea.value = (txtArea.value.trim() ? txtArea.value + '\n' : '') + `${stamp}${text} `;
+                    txtArea.focus();
+                });
+            });
+
+            // Copia rápida desde el modal
+            document.getElementById('modal-copy-phone').addEventListener('click', () => {
+                copyToClipboard(document.getElementById('modal-input-tutorMovil').value);
+            });
+            document.getElementById('modal-copy-email').addEventListener('click', () => {
+                copyToClipboard(document.getElementById('modal-input-email').value);
+            });
+
+            // Alternar estado activo / inactivo
+            function toggleStudentStatus(studentId) {
+                if (!appData.students[studentId]) return;
+                const current = appData.students[studentId].status || 'active';
+                appData.students[studentId].status = current === 'active' ? 'inactive' : 'active';
+                saveData();
+                renderStudentTable();
+            }
+
+            // Eliminar alumno
+            confirmDeleteButton.addEventListener('click', () => {
+                if (studentIdToDelete && appData.students[studentIdToDelete]) {
+                    delete appData.students[studentIdToDelete];
                     studentIdToDelete = null;
-                    renderStudentTable(); 
-                    saveData(); 
+                    saveData();
+                    renderStudentTable();
                 }
                 deleteModal.classList.add('hidden');
                 deleteModal.classList.remove('flex');
-            }
-
-            // --- MEJORA 8: addTimestamp REFACTORIZADO ---
-            function addTimestamp(textarea, studentId, field) {
-                const timestamp = getTimestamp(); // Usa la nueva función helper
-                
-                if (textarea.value.trim() !== '') {
-                    textarea.value += '\n' + timestamp;
-                } else {
-                    textarea.value = timestamp;
-                }
-                textarea.focus();
-                textarea.scrollTop = textarea.scrollHeight; 
-                
-                if (studentId && field) {
-                    updateStudentField(studentId, field, textarea.value);
-                }
-            }
-            // --- FIN MEJORA 8 ---
-
-
-            // --- LÓGICA DE IMPORTACIÓN (Alumnado) ---
-            importButton.addEventListener('click', () => {
-                studentListInput.value = ''; 
-                importModal.classList.remove('hidden');
-                importModal.classList.add('flex');
             });
 
-            processImportButton.addEventListener('click', () => {
-                const names = studentListInput.value.split('\n')
-                    .map(name => name.trim())
-                    .filter(name => name.length > 0);
-                
-                if (names.length === 0) {
-                    showAlert('No se han introducido nombres.', 'Error de Importación', 'error');
-                    return;
-                }
-                appData.students = {}; 
-                names.forEach(name => {
-                    const studentId = crypto.randomUUID();
-                    appData.students[studentId] = { name: name, status: 'active' }; 
-                });
-                renderStudentTable(); 
-                saveData(); 
-                importModal.classList.add('hidden');
-                importModal.classList.remove('flex');
-                showAlert(`${names.length} alumnos importados correctamente.`, 'Importación Completa', 'success');
-            });
-
-            // --- LÓGICA DE EXPORTAR A CSV ---
-             // --- MEJORA 10: Actualizar exportación CSV (sin columna acciones) ---
-            exportCsvButton.addEventListener('click', () => {
-                const headers = ["#", "Nombre del Alumno/a", "Edad", "Autorización Salida", "Nombres de los Padres", "Móvil de contacto", "Correo Electrónico", "Registro de Llamadas", "Registro de reuniones", "Estado"];
-                const escapeCsvCell = (cell) => {
-                    let cellString = String(cell ?? '');
-                    if (cellString.search(/("|,|\n|;)/g) >= 0) {
-                        cellString = `"${cellString.replace(/"/g, '""')}"`;
-                    }
-                    return cellString;
-                };
-                const headerInfo = [
-                    `Centro:;${escapeCsvCell(appData.centerName)}`,
-                    `Grupo:;${escapeCsvCell(appData.groupName)}`,
-                    `Tutor/a:;${escapeCsvCell(appData.tutorName)}`,
-                    `Año del curso:;${escapeCsvCell(appData.courseYear)}`,
-                    '' 
-                ].join('\n');
-                
-                const sortedStudentIds = Object.keys(appData.students).sort((a, b) => {
-                    return (appData.students[a]?.name || '').localeCompare(appData.students[b]?.name || '');
-                });
-
-                const rows = sortedStudentIds.map((studentId, index) => {
-                    const student = appData.students[studentId];
-                    return [
-                        index + 1,
-                        student.name,
-                        student.edad,
-                        student.autorizacion,
-                        student.tutorNombre,
-                        student.tutorMovil,
-                        student.email,
-                        student.llamadas,
-                        student.visitas,
-                        student.status || 'active'
-                    ].map(escapeCsvCell).join(';');
-                });
-                
-                const csvContent = [headerInfo, headers.join(';'), ...rows].join('\n'); 
-                const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
-                const link = document.createElement("a");
-                link.href = URL.createObjectURL(blob);
-                const courseName = appData.courseYear.replace(/\s/g, '_') || 'datos';
-                link.download = `registro_tutoría_${courseName}.csv`;
-                link.click();
-                URL.revokeObjectURL(link.href);
-            });
-            // --- FIN MEJORA 10 ---
-
-            // --- LÓGICA DE GUARDAR/CARGAR DATOS (JSON) ---
-            saveJsonButton.addEventListener('click', () => {
-                const dataStr = JSON.stringify(appData, null, 2);
-                const blob = new Blob([dataStr], { type: 'application/json' });
-                const link = document.createElement("a");
-                link.href = URL.createObjectURL(blob);
-                const groupName = appData.groupName.replace(/\s/g, '_') || 'tutoria';
-                link.download = `datos_tutoria_${groupName}.json`;
-                link.click();
-                URL.revokeObjectURL(link.href);
-            });
-
-            loadJsonButton.addEventListener('click', () => {
-                jsonFileInput.click();
-            });
-
-            jsonFileInput.addEventListener('change', (event) => {
-                const file = event.target.files[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    try {
-                        const parsedData = JSON.parse(e.target.result);
-                        if (parsedData && typeof parsedData.students === 'object' && parsedData.hasOwnProperty('tutorName')) {
-                            appData = parsedData; 
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-                            loadData(); 
-                            showAlert('Datos cargados y restaurados con éxito.', 'Carga Completa', 'success');
-                        } else {
-                            showAlert('El fichero no tiene la estructura de datos esperada.', 'Error de Fichero', 'error');
-                        }
-                    } catch (err) {
-                        showAlert('Error al leer el fichero. Asegúrate de que es un .json válido.', 'Error de Carga', 'error');
-                        console.error(err);
-                    }
-                };
-                reader.onerror = () => {
-                    showAlert('No se pudo leer el fichero.', 'Error de Lectura', 'error');
-                };
-                reader.readAsText(file);
-                event.target.value = null;
-            });
-
-            // --- LÓGICA PARA MODALES Y RESETEO ---
+            // Resetear base de datos
             resetButton.addEventListener('click', () => {
                 resetModal.classList.remove('hidden');
                 resetModal.classList.add('flex');
@@ -1266,168 +1069,227 @@
                 location.reload();
             });
 
-            document.querySelectorAll('.modal-close').forEach(button => {
-                button.addEventListener('click', (e) => {
-                    // --- MEJORA 14: Evitar cerrar el modal QuickView desde este botón genérico ---
+            // Cierre genérico de modales
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', (e) => {
                     const modal = e.target.closest('.modal-backdrop');
-                    if (modal && modal.id !== 'quick-view-modal') { // Solo cerrar si NO es el QuickView
+                    if (modal) {
                         modal.classList.add('hidden');
                         modal.classList.remove('flex');
                     }
-                }); 
+                });
             });
 
-            // --- INICIALIZACIÓN Y LISTENERS ---
-            // Guardado de cabecera
-            courseYearInput.addEventListener('input', saveData);
-            tutorNameInput.addEventListener('input', saveData);
-            groupNameInput.addEventListener('input', saveData);
-            centerNameInput.addEventListener('input', saveData);
-
+            // Añadir Alumno
             addStudentButton.addEventListener('click', () => {
-                addStudentForm.reset(); 
+                addStudentForm.reset();
                 addStudentModal.classList.remove('hidden');
                 addStudentModal.classList.add('flex');
             });
 
-            saveNewStudentButton.addEventListener('click', () => {
-                const studentNameInput = document.getElementById('new-student-name');
-                const studentName = studentNameInput.value.trim();
-                
-                if (studentName.length === 0) {
-                    showAlert('El nombre del alumno no puede estar vacío.', 'Error de Validación', 'error');
-                    studentNameInput.focus();
-                    return;
-                }
+            addStudentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('new-student-name').value.trim();
+                if (!name) return;
 
-                const existingNames = Object.values(appData.students).map(s => s.name.toLowerCase());
-                if (existingNames.includes(studentName.toLowerCase())) {
-                    showAlert('Ya existe un alumno con este nombre.', 'Error de Validación', 'error');
-                    studentNameInput.focus();
-                    return;
-                }
-
-                const studentId = crypto.randomUUID();
-                const newStudentData = {
-                    name: studentName,
+                const id = crypto.randomUUID();
+                const autoriz = document.getElementById('new-student-autorizacion').value;
+                appData.students[id] = {
+                    name: name,
                     edad: document.getElementById('new-student-edad').value,
-                    autorizacion: document.getElementById('new-student-autorizacion').value,
-                    tutorNombre: document.getElementById('new-student-tutorNombre').value,
-                    tutorMovil: document.getElementById('new-student-tutorMovil').value,
-                    email: document.getElementById('new-student-email').value,
-                    llamadas: document.getElementById('new-student-llamadas').value,
-                    visitas: document.getElementById('new-student-visitas').value,
+                    autorizacion: autoriz,
+                    justificante: autoriz,
+                    tutorNombre: '',
+                    titularMovil: document.getElementById('new-student-titularMovil').value,
+                    tutorMovil: document.getElementById('new-student-tutorMovil').value.trim(),
+                    titularEmail: document.getElementById('new-student-titularEmail').value,
+                    email: document.getElementById('new-student-email').value.trim(),
+                    llamadas: '',
+                    visitas: '',
                     status: 'active'
                 };
 
-                appData.students[studentId] = newStudentData; 
-                renderStudentTable(); 
-                saveData(); 
-                
+                saveData();
+                renderStudentTable();
                 addStudentModal.classList.add('hidden');
                 addStudentModal.classList.remove('flex');
                 showAlert('Alumno añadido correctamente.', 'Éxito', 'success');
             });
-            
-            confirmDeleteButton.addEventListener('click', deleteStudent);
-            cancelDeleteButton.addEventListener('click', () => {
-                studentIdToDelete = null;
-                deleteModal.classList.add('hidden');
-                deleteModal.classList.remove('flex');
+
+            // Importación masiva por texto
+            importButton.addEventListener('click', () => {
+                studentListInput.value = '';
+                importModal.classList.remove('hidden');
+                importModal.classList.add('flex');
             });
 
-            // --- MEJORA 13: Lógica para el botón de borrar búsqueda ---
-            searchInput.addEventListener('input', (e) => {
-                const searchText = e.target.value.toLowerCase().trim();
-                searchClearButton.style.display = searchText.length > 0 ? 'block' : 'none'; // Mostrar/ocultar 'X'
-                
-                const rows = studentTableBody.querySelectorAll('tr[data-student-id]'); 
-                let resultsFound = false;
+            processImportButton.addEventListener('click', () => {
+                const lines = studentListInput.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+                if (lines.length === 0) {
+                    showAlert('Pega al menos un nombre para importar.', 'Aviso', 'error');
+                    return;
+                }
 
-                rows.forEach(row => {
-                    const studentId = row.dataset.studentId;
-                    const studentName = appData.students[studentId]?.name.toLowerCase();
-                    
-                    if (studentName && studentName.includes(searchText)) {
-                        row.style.display = ''; 
-                        resultsFound = true;
+                lines.forEach(name => {
+                    const id = crypto.randomUUID();
+                    appData.students[id] = {
+                        name: name,
+                        edad: 'Menor',
+                        autorizacion: 'No',
+                        justificante: 'No',
+                        tutorNombre: '',
+                        titularMovil: '',
+                        tutorMovil: '',
+                        titularEmail: '',
+                        email: '',
+                        llamadas: '',
+                        visitas: '',
+                        status: 'active'
+                    };
+                });
+
+                saveData();
+                renderStudentTable();
+                importModal.classList.add('hidden');
+                importModal.classList.remove('flex');
+                showAlert(`Se han importado ${lines.length} alumnos correctamente.`, 'Importación', 'success');
+            });
+
+            // Exportación CSV completa
+            exportCsvButton.addEventListener('click', () => {
+                const headers = ["#", "Nombre del Alumno/a", "Autorización Salida", "Edad", "Nombres Padres", "Titular Móvil", "Móvil", "Titular Email", "Email", "Registro Llamadas", "Registro Reuniones", "Estado"];
+                const escapeCsv = cell => {
+                    let str = String(cell ?? '');
+                    if (str.search(/("|,|\n|;)/g) >= 0) str = `"${str.replace(/"/g, '""')}"`;
+                    return str;
+                };
+
+                const headerInfo = [
+                    `Centro:;${escapeCsv(appData.centerName)}`,
+                    `Grupo:;${escapeCsv(appData.groupName)}`,
+                    `Tutor/a:;${escapeCsv(appData.tutorName)}`,
+                    `Curso:;${escapeCsv(appData.courseYear)}`,
+                    ''
+                ].join('\n');
+
+                const sortedIds = Object.keys(appData.students || {}).sort((a, b) => {
+                    return (appData.students[a]?.name || '').localeCompare(appData.students[b]?.name || '');
+                });
+
+                const rows = sortedIds.map((id, idx) => {
+                    const s = appData.students[id];
+                    return [
+                        idx + 1,
+                        s.name,
+                        s.autorizacion || s.justificante || 'No',
+                        s.edad,
+                        s.tutorNombre,
+                        s.titularMovil || '',
+                        s.tutorMovil,
+                        s.titularEmail || '',
+                        s.email,
+                        s.llamadas,
+                        s.visitas,
+                        s.status || 'active'
+                    ].map(escapeCsv).join(';');
+                });
+
+                const csv = [headerInfo, headers.join(';'), ...rows].join('\n');
+                const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `tutoria_${(appData.groupName || 'datos').replace(/\s+/g, '_')}.csv`;
+                a.click();
+                URL.revokeObjectURL(a.href);
+            });
+
+            // Guardar JSON
+            saveJsonButton.addEventListener('click', () => {
+                const json = JSON.stringify(appData, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `copia_seguridad_tutoria_${(appData.groupName || 'datos').replace(/\s+/g, '_')}.json`;
+                a.click();
+                URL.revokeObjectURL(a.href);
+            });
+
+            // Cargar JSON
+            loadJsonButton.addEventListener('click', () => jsonFileInput.click());
+            jsonFileInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const parsed = JSON.parse(ev.target.result);
+                        if (parsed && typeof parsed.students === 'object') {
+                            appData = parsed;
+                            saveData();
+                            loadData();
+                            showAlert('Copia de seguridad restaurada con éxito.', 'Completado', 'success');
+                        } else {
+                            showAlert('El archivo no contiene un formato de tutoría válido.', 'Error', 'error');
+                        }
+                    } catch (err) {
+                        showAlert('Error al procesar el archivo JSON.', 'Error', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = null;
+            });
+
+            // Búsqueda en tiempo real
+            function filterRows(query) {
+                const rows = studentTableBody.querySelectorAll('tr[data-student-id]');
+                let found = 0;
+                rows.forEach(r => {
+                    const id = r.dataset.studentId;
+                    const name = (appData.students[id]?.name || '').toLowerCase();
+                    if (name.includes(query)) {
+                        r.style.display = '';
+                        found++;
                     } else {
-                        row.style.display = 'none'; 
+                        r.style.display = 'none';
                     }
                 });
 
-                let noResultsRow = studentTableBody.querySelector('.no-search-results');
-                if (!resultsFound && searchText.length > 0) {
-                    if (!noResultsRow) {
-                        noResultsRow = document.createElement('tr');
-                        noResultsRow.className = 'no-search-results';
-                        // --- MEJORA 10: Ajustar colspan ---
-                        noResultsRow.innerHTML = `<td colspan="9" class="p-8 text-center text-gray-400">No se encontraron alumnos con el nombre "${searchText}".</td>`; 
-                        studentTableBody.appendChild(noResultsRow);
+                let noResults = studentTableBody.querySelector('.no-search-results');
+                if (found === 0 && query.length > 0) {
+                    if (!noResults) {
+                        noResults = document.createElement('tr');
+                        noResults.className = 'no-search-results';
+                        noResults.innerHTML = `<td colspan="7" class="p-6 text-center text-gray-400">No se encontraron alumnos con el nombre "${query}".</td>`;
+                        studentTableBody.appendChild(noResults);
                     } else {
-                        noResultsRow.querySelector('td').textContent = `No se encontraron alumnos con el nombre "${searchText}".`;
-                        noResultsRow.style.display = '';
+                        noResults.style.display = '';
                     }
-                } else if (noResultsRow) {
-                    noResultsRow.style.display = 'none'; 
+                } else if (noResults) {
+                    noResults.style.display = 'none';
                 }
+            }
+
+            searchInput.addEventListener('input', (e) => {
+                const val = e.target.value.toLowerCase().trim();
+                searchClearButton.classList.toggle('hidden', val.length === 0);
+                filterRows(val);
             });
 
             searchClearButton.addEventListener('click', () => {
-                searchInput.value = ''; // Limpiar input
+                searchInput.value = '';
+                searchClearButton.classList.add('hidden');
+                filterRows('');
                 searchInput.focus();
-                // Disparar el evento 'input' para que la tabla se actualice y la 'X' se oculte
-                const event = new Event('input', { bubbles: true });
-                searchInput.dispatchEvent(event); 
-            });
-            // --- FIN MEJORA 13 ---
-
-
-            // --- MEJORA 14: Lógica para guardar/cancelar en Quick View ---
-            quickViewSaveButton.addEventListener('click', () => {
-                if (!currentEditingStudentId || !appData.students[currentEditingStudentId]) return;
-
-                const studentData = appData.students[currentEditingStudentId];
-                let changed = false;
-
-                // Recorrer los inputs generados dinámicamente y los textareas
-                quickViewForm.querySelectorAll('[data-field]').forEach(input => {
-                    const field = input.dataset.field;
-                    const newValue = input.value;
-                    if (studentData.hasOwnProperty(field) && studentData[field] !== newValue) {
-                        studentData[field] = newValue;
-                        changed = true;
-                    }
-                });
-
-                if (changed) {
-                    saveData(); // Guardar todos los cambios
-                    renderStudentTable(); // Actualizar la tabla principal
-                    showAlert('Ficha actualizada correctamente.', 'Guardado', 'success');
-                }
-
-                // Cerrar modal
-                quickViewModal.classList.add('hidden');
-                quickViewModal.classList.remove('flex');
-                currentEditingStudentId = null; // Resetear ID
             });
 
-            quickViewCancelButton.addEventListener('click', () => {
-                // Simplemente cerrar sin guardar
-                quickViewModal.classList.add('hidden');
-                quickViewModal.classList.remove('flex');
-                currentEditingStudentId = null; // Resetear ID
+            // Guardado automático en inputs de cabecera
+            [courseYearInput, tutorNameInput, groupNameInput, centerNameInput].forEach(inp => {
+                inp.addEventListener('input', saveData);
             });
-            // --- FIN MEJORA 14 ---
 
-
-            // Carga inicial de datos
+            // Carga inicial
             loadData();
         });
     </script>
 </body>
 </html>
-
-
-
-
